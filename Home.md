@@ -6,7 +6,7 @@
 * [[Tapes]]
 
 [[Static Analysis]], and — indirectly — native data encodings.
-* [[Acorn Static Analysis|Acorn]]
-* [[Atari Static Analysis|Atari]]
-* [[Commodore Static Analysis|Commodore]]
-* [[Oric Static Analysis|Oric]]
+* [[Acorn|Acorn Static Analysis]]
+* [[Atari|Atari Static Analysis]]
+* [[Commodore|Commodore Static Analysis]]
+* [[Oric|Oric Static Analysis]]
