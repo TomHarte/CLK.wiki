@@ -4,9 +4,7 @@ Assume `l` cycles per line.
 
 Let there be a full-field timer, `t`, that runs from cycle `0` to cycle `[number of lines]*l`.
 
-So:
-    horizontal cycle = t % l
-    vertical line = floor(t / l)
+So `horizontal cycle = t % l`, and `vertical line = floor(t / l)`.
 
 Then:
 At `t = 0`, disable the vertical drawing flag and the horizontal drawing flag.
