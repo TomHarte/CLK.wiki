@@ -5,6 +5,7 @@ My restatements of hardware specifications; collated and compressed from various
 * [[The ZX80 and ZX81]]
 * [[The VIC 6560]]
 * [[Amstrad CPC Timing]]
+* [[Apple GCR disk encoding]]
 
 # Implementations
 
