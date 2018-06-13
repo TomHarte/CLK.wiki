@@ -6,6 +6,7 @@ My restatements of hardware specifications; collated and compressed from various
 * [[The VIC 6560]]
 * [[Amstrad CPC Timing]]
 * [[Apple GCR disk encoding]]
+* [[Apple II Analogue Inputs]]
 
 # Implementations
 
