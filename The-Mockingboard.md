@@ -1,4 +1,4 @@
-The Mockingboards are a series of audio expansions for the Apple II, the most common of which provides stereo sound from a combination of two 6522s, connected to two AY-3-8910s.
+The Mockingboards are a series of audio expansions for the Apple II, the most common of which provides stereo sound from a combination of two 6522s, connected to two AY-3-8910s. Some configurations also include SSI-263 speech chips.
 
 ## AY-3-8910s
 
@@ -27,6 +27,23 @@ The 6522 for the right channel:
 
 Both also require the board's IOSEL to be active — they appear only in the ordinary IO area for their board.
 
+
+## SSI-263s
+
+The SSI-263s are more directly connected to the processor's bus.
+
+Both SSIs:
+* are connected directly to the processor's data bus;
+* have their three register select lines connected to the low three bits of the address bus;
+* use IOSELECT as a prerequisite for chip selection; and
+* have their A/R output (i.e. the signal that "may be used as an interrupt request for new phoneme data") connected to the corresponding 6522's CA1.
+
+The left channel SSI-263:
+* is selected when A5 is high.
+
+The right channel SSI-263:
+* is selected when A6 is high.
+
 ## Clock Rate
 
-Both the 6522s and the AYs are clocked according to the Apple card's phase 1 clock input. So they are clocked at the same rate as the CPU.
+All chips are clocked according to the Apple card's phase 1 clock input. So they are clocked at the same rate as the CPU.
