@@ -7,6 +7,7 @@ My restatements of hardware specifications; collated and compressed from various
 * [[Amstrad CPC Timing]]
 * [[Apple GCR disk encoding]]
 * [[Apple II Analogue Inputs]]
+* [[Composite Video]]
 * [[The Mockingboard]]
 
 # Implementations
