@@ -2,7 +2,7 @@ EPTE is a capture of the byte stream that is encoded on a tape, along with a tab
 
 # Detection
 
-EPTEs have the 32-byte long ASCII string "ENTERPRISE 128K TAPE FILE       " stored at offset 128 in the file.
+EPTEs have the 32-byte long ASCII string `ENTERPRISE 128K TAPE FILE` padded on the right with spaces stored at offset 128 in the file.
 
 # Parsing
 
