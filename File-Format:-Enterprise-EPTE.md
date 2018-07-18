@@ -1,5 +1,7 @@
 EPTE is a capture of the byte stream that is encoded on a tape, along with a table of pointers to demarcate individual data chunks. It is not formally documented.
 
+EPTE files usually have the file extension `.tap`.
+
 # Detection
 
 EPTEs have the 32-byte long ASCII string `ENTERPRISE 128K TAPE FILE` padded on the right with spaces stored at offset 128 in the file.
