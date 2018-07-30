@@ -59,3 +59,13 @@ Otherwise it does not change value.
 
 ## Pre-write
 This switch affects the write flip flop; it is set to the value of address line 1 upon any access of the language-card switches, after any change to write has occurred.
+
+# Older Apple IIs
+Prior to the IIe there was no auxiliary RAM. A single block of RAM up to 48kb exists from 0000 upwards.
+
+Internal ROM is 12kb, so there is no mechanism for selecting between cards and ROM in the [C000, D000) region. That area is always used by cards only.
+
+A language card can be fitted which enables an extra 16kb of RAM in an 8kb segment and two 4kb banks in the [D000, FFFF] region, as described above.
+
+## 80-column cards
+Neither the II nor the II+ has any internal hardware to support 80-column output. 80-column expansion cards were normally installed in slot 3 and accessed via their card ROM. The IIe's ability to page internal ROM in [C300, C400) only allows it to provide software compatibility with those cards.
