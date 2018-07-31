@@ -14,7 +14,7 @@ Reading: contains auxiliary RAM if either (i) both `80STORE` and `PAGE2` are set
 Writing: as per reading, but regarding `RAMWRT` rather than `RAMRD`.
 
 ## [2000, 4000)
-Reading: contains auxiliary RAM if either (i) `80STORE` and `PAGE2` are set, and `TEXT` is reset; or (ii) `80STORE` is reset and `RAMRD` is set. Contains base RAM otherwise.
+Reading: contains auxiliary RAM if either (i) `80STORE`, `PAGE2` and `HIRES` are set; or (ii) `80STORE` is reset and `RAMRD` is set. Contains base RAM otherwise.
 
 Writing: as per reading, but regarding `RAMWRT` rather than `RAMRD`.
 
