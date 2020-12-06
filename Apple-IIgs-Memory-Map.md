@@ -16,7 +16,7 @@ Both reads and writes are performed via the Mega II so are 'slow' — access win
 
 Banks $02–$7f contain regular system RAM and are not subject to paging or other rearrangement.
 
-RAM access is 'fast' — windows are five cycles of the 14Mhz clock — but one window is lost after every XX to memory refresh.
+RAM access is 'fast' — windows are five cycles of the 14Mhz clock — but one window in ten is lost to memory refresh.
 
 # Primarily banks $00 and $01: Some ROM, Fast RAM and Shadowing
 
