@@ -40,4 +40,4 @@ Orthogonally, bit 0 of the new video register permits address line 16 to be bloc
 
 # Special Case: Vector Pull
 
-The 65816's VPB (i.e. vector pull) signal always selects the final page of ROM.
+The 65816's VPB (i.e. vector pull) signal always selects the final bank of ROM.
