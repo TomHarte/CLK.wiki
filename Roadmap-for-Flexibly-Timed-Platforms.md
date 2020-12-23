@@ -50,3 +50,10 @@ What to include in the template signature will be a question of measure and degr
 4. use those to build out the higher-function pre-PowerPC Macintoshes.
 
 With a workable pattern suitably discovered, apply the same to other architectures.
+
+## Z80 and 6502 Notes
+
+Both the Z80 and 6502 both almost have instruction decoders themselves, in the form of the disassemblers. It would probably make sense to formalise those; it also wouldn't necessarily be unproductive:
+
+* in 6502 world, it would simplify the logic flow for instruction set selection between the 6502, various 65C02s and possibly the 65816; and
+* for the purposes of the Z80, it might aid in unification of CLK and CP/M for OS X.
