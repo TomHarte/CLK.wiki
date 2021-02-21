@@ -67,6 +67,16 @@ Therefore: it looks like the handle map is properly cleared at startup, which at
 
 Digging down on cycle 495809345 after machine launch returns us to `fc0dac`, the same location that wrote to `e11806/7` above; that instruction begins 495809310 cycles after machine launch.
 
+This time the `LDA $03,x` at `fc0daa` with `x=2` has `d=$bc4a` and therefore loads from `00bc4f` and `00bc50`.
+
+The store at `fc0da4` this time stores a value previously loaded from `bc67`.
+
+`bc67` was stored to by `fc0d5f` at 495807470, with the offending `7f15` having been picked up from `bc6b/c` by the `LDY [$21]` at `fc0cb2` which read from `bc6b`. That instruction began at 495806950.
+
+The `fc0fc9`/`fc0fcb` load and store which stored `7f15` to `bc6b`/`bc6c` occured from time 495806380, and specifically the `LDA [$13], y` at `fc0fc9` occurred with `d=$bc4a` and `y=2` so read from `bc5d`, `bc5e` and `bc5f`, which contained `$755b4a`. Which is not in the memory manager handle set.
+
+I don't currently believe that `755b4c` has been initialised.
+
 ## Memory Manager Notes
 
 The memory manager uses the region between `e11700` and `e11aff` for a list of handles. Each handle is 20 bytes long and has the format:
