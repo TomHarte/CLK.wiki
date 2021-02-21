@@ -63,7 +63,9 @@ e119ab -> 7f [495820590]
 e119ab -> 7f [497927875]
 ````
 
-It therefore appears to change value 'autonomously' somewhere between cycles 480022440 and 495809345, suggesting some sort of memory map or shadowing error.
+Therefore: it looks like the handle map is properly cleared at startup, which at least takes guesses around detecting a cold start and with loop lengths off the table.
+
+Digging down on cycle 495809345 after machine launch returns us to `fc0dac`, the same location that wrote to `e11806/7` above; that instruction begins 495809310 cycles after machine launch.
 
 ## Memory Manager Notes
 
