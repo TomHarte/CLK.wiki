@@ -75,7 +75,13 @@ The store at `fc0da4` this time stores a value previously loaded from `bc67`.
 
 The `fc0fc9`/`fc0fcb` load and store which stored `7f15` to `bc6b`/`bc6c` occured from time 495806380, and specifically the `LDA [$13], y` at `fc0fc9` occurred with `d=$bc4a` and `y=2` so read from `bc5d`, `bc5e` and `bc5f`, which contained `$755b4a`. Which is not in the memory manager handle set.
 
-I don't currently believe that `755b4c` has been initialised.
+I also don't currently believe that `755b4c` has been initialised. Therefore it's likely to be the pointer to there that has been calculated or written incorrectly somehow.
+
+`755b4a` was written in two steps, at times 495802640 and 495805825 for `00bc5d/00bc5e` and at 495805880 for `00bc5f`. These timings possibly aren't yet fixed, which might be a clue.
+
+The former occurs at `fc0fa2` from a `STA [$13]` with `d=$bc4a`, following a `LDA [#0f]` at `fc0fa0`; that is followed by a `LDA [$11]` at `fc0fa4` which obtains `$5575` and then writes that at `fc0fa6` via `STA [$15]`. Therefore the 4-byte address at `bc5d` is copied from `00bc59`.
+
+That address ended up at `bc59` from the instruction at `fc0fb2` at time 495804590, which is a `STA [$11]` that follows the `LDA [$13], y` at `fc0fb0`, with `y = $e` following a direct `LDY #$0e` at `fc0fae` and `d=$bc4a`.
 
 ## Memory Manager Notes
 
