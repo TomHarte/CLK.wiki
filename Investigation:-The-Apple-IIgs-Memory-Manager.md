@@ -42,7 +42,28 @@ It had been stored there by a `STY [$1d]` at `fc0d5f`, 497928970 cycles since ma
 
 That value was left by a `STA [$21]` at `fc0fcb`, 497927880 cycles since machine launch. It was fetched one instruction earlier by a `LDA [$13], y` with `y=2`, and `d=$bca4` yielding a base for the long address of `bcb7` which gave `e119a8`; that plus y leads to a two-byte fetch from `e119aa/b`.
 
-At this point, `e119aa/b` have not been initialised. With my current for-debugging fixed random seed that produces the value `$7f15` at that address.
+Digging down on `e119ab`, logging reads and writes to it since launch until its relevant access at 497927875 cycles since launch shows:
+
+````
+e119ab <- 00 [15775430]
+e119ab -> 00 [141578780]
+e119ab -> 00 [141579715]
+e119ab <- 00 [469272795]
+e119ab -> 00 [469274435]
+e119ab -> 00 [469274490]
+e119ab -> 00 [473880845]
+e119ab -> 00 [473881875]
+e119ab -> 00 [473920325]
+e119ab <- 00 [480022440]
+e119ab <- 7f [495809345]
+e119ab -> 7f [495811040]
+e119ab -> 7f [495811095]
+e119ab -> 7f [495820535]
+e119ab -> 7f [495820590]
+e119ab -> 7f [497927875]
+````
+
+It therefore appears to change value 'autonomously' somewhere between cycles 480022440 and 495809345.
 
 ## Memory Manager Notes
 
