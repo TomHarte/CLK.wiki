@@ -63,7 +63,7 @@ e119ab -> 7f [495820590]
 e119ab -> 7f [497927875]
 ````
 
-It therefore appears to change value 'autonomously' somewhere between cycles 480022440 and 495809345, suggesting some sort of memory map error.
+It therefore appears to change value 'autonomously' somewhere between cycles 480022440 and 495809345, suggesting some sort of memory map or shadowing error.
 
 ## Memory Manager Notes
 
