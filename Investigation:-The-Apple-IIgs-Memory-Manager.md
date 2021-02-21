@@ -43,3 +43,16 @@ It had been stored there by a `STY [$1d]` at `fc0d5f`, 497928970 cycles since ma
 That value was left by a `STA [$21]` at `fc0fcb`, 497927880 cycles since machine launch. It was fetched one instruction earlier by a `LDA [$13], y` with `y=2`, and `d=$bca4` yielding a base for the long address of `bcb7` which gave `e119a8`; that plus y leads to a two-byte fetch from `e119aa/b`.
 
 At this point, `e119aa/b` have not been initialised. With my current for-debugging fixed random seed that produces the value `$7f15` at that address.
+
+## Memory Manager Notes
+
+The memory manager uses the region between `e11700` and `e11aff` for a list of handles. Each handle is 20 bytes long and has the format:
+
+* 0–3: address of held memory;
+* 4–5: attributes;
+* 6–7: segment owner ID;
+* 8–11: size of held memory;
+* 12–15: pointer to next;
+* 16–19: pointer to previous.
+
+`e119aa/b` is 682 bytes into the full list of handles; it is therefore the high two bytes of the first field — the address of the memory held — of the 34th handle.
