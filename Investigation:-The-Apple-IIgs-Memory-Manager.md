@@ -83,6 +83,8 @@ The former occurs at `fc0fa2` from a `STA [$13]` with `d=$bc4a`, following a `LD
 
 That address ended up at `bc59` from the instruction at `fc0fb2` at time 495804590, which is a `STA [$11]` that follows the `LDA [$13], y` at `fc0fb0`, with `y = $e` following a direct `LDY #$0e` at `fc0fae` and `d=$bc4a`.
 
+That `LDA` reads from `$594816` which in context is likely part of the handle traversing based on its rough ROM location, possibly implying that something has broken a previous pointer somewhere in the handle chain.
+
 ## Memory Manager Notes
 
 The memory manager uses the region between `e11700` and `e11aff` for a list of handles. Each handle is 20 bytes long and has the format:
