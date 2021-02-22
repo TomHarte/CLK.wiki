@@ -97,3 +97,17 @@ The memory manager uses the region between `e11700` and `e11aff` for a list of h
 * 16–19: pointer to previous.
 
 `e119aa/b` is 682 bytes into the full list of handles; it is therefore the high two bytes of the first field — the address of the memory held — of the 34th handle.
+
+## Verifying the Memory Manager Handle List
+
+Adding code to sanity check the memory manager handle linked list whenever a write occurs to that section of memory, and attempting manually to filter for false positives, the first breakage appears to occur at time 495717310 when an earlier instance of `fc0dac` — `STA [$17], y` stores a value of `1f31`, indicating a most significant address byte of `1f`.
+
+`d=$bc59`, `y=$e` so the base handle address is read from `bc70` and is `e11994`, causing the back pointer at `e11728` to be updated with an out-of-bounds address.
+
+That address was read from `bc6a`/`bc6b` in the preceding instruction — a `LDA $03,x` with `x=$e` and `d` as just stated.
+
+The corresponding offending `fc0fb0/fc0fb2` start at 495715150 and reference `bc6c` which is pointing to `797c3b`.
+
+Skipping back a few steps: watching the history of values written to `00bc6e` by `fc0fa6`, the first one that isn't `a=00e1` occurs at time 492357210, where `a=0000`; it is followed by a write at 492358530 of `a=6431`.
+
+So am I failing to apply the z flag properly somewhere perhaps?
