@@ -98,7 +98,7 @@ The memory manager uses the region between `e11700` and `e11aff` for a list of h
 
 `e119aa/b` is 682 bytes into the full list of handles; it is therefore the high two bytes of the first field — the address of the memory held — of the 34th handle.
 
-## Verifying the Memory Manager Handle List
+## Attempt 1: Verifying the Memory Manager Handle List
 
 Adding code to sanity check the memory manager handle linked list whenever a write occurs to that section of memory, and attempting manually to filter for false positives, the first breakage appears to occur at time 495717310 when an earlier instance of `fc0dac` — `STA [$17], y` stores a value of `1f31`, indicating a most significant address byte of `1f`.
 
@@ -111,3 +111,47 @@ The corresponding offending `fc0fb0/fc0fb2` start at 495715150 and reference `bc
 Skipping back a few steps: watching the history of values written to `00bc6e` by `fc0fa6`, the first one that isn't `a=00e1` occurs at time 492357210, where `a=0000`; it is followed by a write at 492358530 of `a=6431`.
 
 So am I failing to apply the z flag properly somewhere perhaps?
+
+## Attempt 2: Verifying the Memory Manager Handle List
+
+Believing the above to be flawed, I rewrote the list verification. The only thing initially unexpected seems to be that the first item in a list contains a back pointer to a not-yet-populated handle, which is always the next handle in linear memory after the first one in the list.
+
+E.g. this is the initial state of the bank e1 handle list:
+
+```
+Bank e1: e11750 (<- e11764 | e1173c ->) [000000:000000] -> 
+e1173c (<- e11750 | e11728 ->) [000000:000000] -> 
+e11728 (<- e1173c | e11714 ->) [000000:000000] -> 
+e11714 (<- e11728 | e11700 ->) [000000:000000] -> 
+e11700 (<- e11714 | 000000 ->) [000000:000000] -> 
+nil
+```
+
+i.e. the only surprising thing there is that the handle at e11750, which is the first in the list for bank e1, contains a back pointer to `e11764`, which is the next handle in memory after `e11750` but is not initially populated.
+
+Once all four linked lists are initially populated the full set looks like:
+
+```
+Bank 00: e11714 (<- e11728 | e11700 ->) [000000:000000] -> 
+e11700 (<- e11714 | 000000 ->) [000000:000000] -> 
+nil
+Bank 01: e11728 (<- e1173c | e11714 ->) [000000:000000] -> 
+e11714 (<- e11728 | e11700 ->) [000000:000000] -> 
+e11700 (<- e11714 | 000000 ->) [000000:000000] -> 
+nil
+Bank e0: e1173c (<- e11750 | e11728 ->) [000000:000000] -> 
+e11728 (<- e1173c | e11714 ->) [000000:000000] -> 
+e11714 (<- e11728 | e11700 ->) [000000:000000] -> 
+e11700 (<- e11714 | 000000 ->) [000000:000000] -> 
+nil
+Bank e1: e11750 (<- e11764 | e1173c ->) [000000:000000] -> 
+e1173c (<- e11750 | e11728 ->) [000000:000000] -> 
+e11728 (<- e1173c | e11714 ->) [000000:000000] -> 
+e11714 (<- e11728 | e11700 ->) [000000:000000] -> 
+e11700 (<- e11714 | 000000 ->) [000000:000000] -> 
+nil
+```
+
+So the back pointer from the first handle on bank e1 remains invalid; for the preceding banks each points to the first in the list for the bank that was populated one before. But that's possibly a coincidental effect of the way that lists are first constructed.
+
+Digging in further, the first writes to `e11760` onwards (i.e. the previous pointer associated with the handle at `e11750`) occur from time 15820330; it looks like `e11760` and `e11761` are likely part of the same instruction, being written only 5 cycles apart. `e11762` and `e11763` occur at 15820375 and 15820380.
