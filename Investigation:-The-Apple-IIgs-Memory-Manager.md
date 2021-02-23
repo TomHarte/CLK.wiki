@@ -93,8 +93,8 @@ The memory manager uses the region between `e11700` and `e11aff` for a list of h
 * 4–5: attributes;
 * 6–7: segment owner ID;
 * 8–11: size of held memory;
-* 12–15: pointer to next;
-* 16–19: pointer to previous.
+* 12–15: pointer to previous;
+* 16–19: pointer to next.
 
 `e119aa/b` is 682 bytes into the full list of handles; it is therefore the high two bytes of the first field — the address of the memory held — of the 34th handle.
 
@@ -155,3 +155,9 @@ nil
 So the back pointer from the first handle on bank e1 remains invalid; for the preceding banks each points to the first in the list for the bank that was populated one before. But that's possibly a coincidental effect of the way that lists are first constructed.
 
 Digging in further, the first writes to `e11760` onwards (i.e. the previous pointer associated with the handle at `e11750`) occur from time 15820330; it looks like `e11760` and `e11761` are likely part of the same instruction, being written only 5 cycles apart. `e11762` and `e11763` occur at 15820375 and 15820380.
+
+## Digging into the ROM
+
+Believing the initial list to be incorrectly formed, I determined which routine is running and looked up its expected results. Key takeaway: the documentation I had as handle layout had the next and previous pointers transposed. Therefore my traversal was still incorrect.
+
+This puts me back at square 1 in terms of trying to find the actual issue. I can find no persistent issue in handling of memory handles.
