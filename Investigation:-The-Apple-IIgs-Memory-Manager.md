@@ -160,4 +160,19 @@ Digging in further, the first writes to `e11760` onwards (i.e. the previous poin
 
 Believing the initial list to be incorrectly formed, I determined which routine is running and looked up its expected results. Key takeaway: the documentation I had as handle layout had the next and previous pointers transposed. Therefore my traversal was still incorrect.
 
-This puts me back at square 1 in terms of trying to find the actual issue. I can find no persistent issue in handling of memory handles.
+This puts me back at square 1 in terms of trying to find the actual issue. I can find no immediate persistent issue in handling of memory handles.
+
+## Redoubling
+
+A new resource has been provided: [an old comp.sys.apple2.programmer post](http://nparker.llx.com/a2/memory) on the handle list. New knowledge:
+
+* only the used, purge and free list are supposed to be complete;
+* i.e., implicitly, the per-bank lists just point into the used list.
+
+That provides for two new tests: (i) do those all properly begin and end with nil pointers; and (ii) does the total number of handles remain correct (i.e. at 51 — floor(1024/20))?
+
+At first blush, this appears to uncover a position of error.
+
+The final time that both tests pass is at 492332040. Never again after that are the full 51 handles accounted for; assuming 492351475 is completion of the next list modify which begins at 492351410 (which is probably based on number of steps, and their proximity), one handle is lost.
+
+Specifically, `e119e4` never appears again (and other losses subsequently occur; only 42 handles remain at the point that BRK is reached).
