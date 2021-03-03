@@ -187,4 +187,6 @@ That appears to suggest a first failure in the ROM call that terminates at 49103
 
 That value is loaded from `bc78`/`bc79`; the `09` in `bc78` is actually the `09` from the NewHandle function code, `$0902` and the `9e` in `bc79` was left by a `phd` at time 491026400 which appears to come from a previous stack frame pointer. Both are leftover from the tool locator dispatcher from `fe00c5` that user code reached via the indirection at `e10000`.
 
-So: stack corruption? Based on minor mistakes made previously, to check next: that all of my stack operations are properly sized.
+So: stack corruption?
+
+Value of the direct register is `bc5b`, having been established at 491027685, following some arithmetic to create a new stack frame.  `bc78`/`bc79` aren't touched after that, so option #2 is bad control flow failing to initialise something?
