@@ -306,79 +306,98 @@ e10002 -> 00 [2.8]
 e10003 -> fe [2.8]
 
 
+	; PEA $fe01
 fe00c5 -> f4 [2.8] a:0024 x:0902 y:0000 s:bc84 e:0 p:00 db:01 pb:fe d:bc9e [tot:491026120]
 fe00c6 -> 01 [2.8]
 fe00c7 -> fe [2.8]
 00bc84 <- fe [2.8]
 00bc83 <- 01 [2.8]
+	; PEA $3700
 fe00c8 -> f4 [2.8] a:0024 x:0902 y:0000 s:bc82 e:0 p:00 db:01 pb:fe d:bc9e [tot:491026145]
 fe00c9 -> 00 [2.8]
 fe00ca -> 37 [2.8]
 00bc82 <- 37 [2.8]
 00bc81 <- 00 [2.8]
+	; REP #$30, i.e. set 16-bit M and X
 fe00cb -> c2 [2.8] a:0024 x:0902 y:0000 s:bc80 e:0 p:00 db:01 pb:fe d:bc9e [tot:491026170]
 fe00cc -> 30 [2.8]
 fe00cd -> af [2.8]
+	; LDA $e103c0
 fe00cd -> af [2.8] a:0024 x:0902 y:0000 s:bc80 e:0 p:00 db:01 pb:fe d:bc9e [tot:491026185]
 fe00ce -> c0 [2.8]
 fe00cf -> 03 [2.8]
 fe00d0 -> e1 [2.8]
 e103c0 -> 5c [2.8]
 e103c1 -> fe [2.8]
+	; PHA
 fe00d1 -> 48 [2.8] a:fe5c x:0902 y:0000 s:bc80 e:0 p:80 db:01 pb:fe d:bc9e [tot:491026215]
 fe00d2 -> af [2.8]
 00bc80 <- fe [2.8]
 00bc7f <- 5c [2.8]
+	; LDA $e103c1
 fe00d2 -> af [2.8] a:fe5c x:0902 y:0000 s:bc7e e:0 p:80 db:01 pb:fe d:bc9e [tot:491026235]
 fe00d3 -> c1 [2.8]
 fe00d4 -> 03 [2.8]
 fe00d5 -> e1 [2.8]
 e103c1 -> fe [2.8]
 e103c2 -> 7d [2.8]
+	 ; STA 2, s
 fe00d6 -> 83 [2.8] a:7dfe x:0902 y:0000 s:bc7e e:0 p:00 db:01 pb:fe d:bc9e [tot:491026265]
 fe00d7 -> 02 [2.8]
 fe00d8 -> af [2.8]
 00bc80 <- fe [2.8]
 00bc81 <- 7d [2.8]
+	; LDA $e103ca
 fe00d8 -> af [2.8] a:7dfe x:0902 y:0000 s:bc7e e:0 p:00 db:01 pb:fe d:bc9e [tot:491026290]
 fe00d9 -> ca [2.8]
 fe00da -> 03 [2.8]
 fe00db -> e1 [2.8]
 e103ca -> 7f [2.8]
 e103cb -> 00 [2.8]
+	; PHA
 fe00dc -> 48 [2.8] a:007f x:0902 y:0000 s:bc7e e:0 p:00 db:01 pb:fe d:bc9e [tot:491026320]
 fe00dd -> af [2.8]
 00bc7e <- 00 [2.8]
 00bc7d <- 7f [2.8]
+	; LDA $e103c8
 fe00dd -> af [2.8] a:007f x:0902 y:0000 s:bc7c e:0 p:00 db:01 pb:fe d:bc9e [tot:491026340]
 fe00de -> c8 [2.8]
 fe00df -> 03 [2.8]
 fe00e0 -> e1 [2.8]
 e103c8 -> 3c [2.8]
 e103c9 -> ff [2.8]
+	; PHA
 fe00e1 -> 48 [2.8] a:ff3c x:0902 y:0000 s:bc7c e:0 p:80 db:01 pb:fe d:bc9e [tot:491026370]
 fe00e2 -> 3b [2.8]
 00bc7c <- ff [2.8]
 00bc7b <- 3c [2.8]
+	; TSC
 fe00e2 -> 3b [2.8] a:ff3c x:0902 y:0000 s:bc7a e:0 p:80 db:01 pb:fe d:bc9e [tot:491026390]
 fe00e3 -> 0b [2.8]
+	; PHD
 fe00e3 -> 0b [2.8] a:bc7a x:0902 y:0000 s:bc7a e:0 p:80 db:01 pb:fe d:bc9e [tot:491026400]
 fe00e4 -> 5b [2.8]
 00bc7a <- bc [2.8]
 00bc79 <- 9e [2.8]
+	; TCD
 fe00e4 -> 5b [2.8] a:bc7a x:0902 y:0000 s:bc78 e:0 p:80 db:01 pb:fe d:bc9e [tot:491026420]
 fe00e5 -> 8a [2.8]
+	; TXA
 fe00e5 -> 8a [2.8] a:bc7a x:0902 y:0000 s:bc78 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026430]
 fe00e6 -> 48 [2.8]
+	; PHA
 fe00e6 -> 48 [2.8] a:0902 x:0902 y:0000 s:bc78 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026440]
 fe00e7 -> 29 [2.8]
 00bc78 <- 09 [2.8]
 00bc77 <- 02 [2.8]
+	; AND #$00ff
 fe00e7 -> 29 [2.8] a:0902 x:0902 y:0000 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026460]
 fe00e8 -> ff [2.8]
 fe00e9 -> 00 [2.8]
+	; BEQ $3a [not taken]
 fe00ea -> f0 [2.8] a:0002 x:0902 y:0000 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026475]
 fe00eb -> 3a [2.8]
+	; CMP [$05]
 fe00ec -> c7 [2.8] a:0002 x:0902 y:0000 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026485]
 fe00ed -> 05 [2.8]
 fe00ee -> b0 [2.8]
@@ -387,14 +406,19 @@ fe00ee -> b0 [2.8]
 00bc81 -> 7d [2.8]
 7dfe5c -> 31 [2.8]
 7dfe5d -> 00 [2.8]
+	; BCS $36 [not taken]
 fe00ee -> b0 [2.8] a:0002 x:0902 y:0000 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026525]
 fe00ef -> 36 [2.8]
+	; ASL
 fe00f0 -> 0a [2.8] a:0002 x:0902 y:0000 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026535]
 fe00f1 -> 0a [2.8]
+	; ASL
 fe00f1 -> 0a [2.8] a:0004 x:0902 y:0000 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026545]
 fe00f2 -> a8 [2.8]
+	; TAY
 fe00f2 -> a8 [2.8] a:0008 x:0902 y:0000 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026555]
 fe00f3 -> b7 [2.8]
+	; LDA [$01]
 fe00f3 -> b7 [2.8] a:0008 x:0902 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026565]
 fe00f4 -> 01 [2.8]
 fe00f5 -> aa [2.8]
@@ -403,12 +427,16 @@ fe00f5 -> aa [2.8]
 00bc7d -> 7f [2.8]
 7fff44 -> 00 [2.8]
 7fff45 -> 00 [2.8]
+	; TAX
 fe00f5 -> aa [2.8] a:0000 x:0902 y:0008 s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026610]
 fe00f6 -> c8 [2.8]
+	; INY
 fe00f6 -> c8 [2.8] a:0000 x:0000 y:0008 s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026620]
 fe00f7 -> c8 [2.8]
+	; INY
 fe00f7 -> c8 [2.8] a:0000 x:0000 y:0009 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026630]
 fe00f8 -> b7 [2.8]
+	; LDA [$01]
 fe00f8 -> b7 [2.8] a:0000 x:0000 y:000a s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026640]
 fe00f9 -> 01 [2.8]
 fe00fa -> 85 [2.8]
@@ -417,18 +445,22 @@ fe00fa -> 85 [2.8]
 00bc7d -> 7f [2.8]
 7fff46 -> 00 [2.8]
 7fff47 -> 00 [2.8]
+	; STA $03
 fe00fa -> 85 [2.8] a:0000 x:0000 y:000a s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026680]
 fe00fb -> 03 [2.8]
 fe00fc -> 86 [2.8]
 00bc7d <- 00 [2.8]
 00bc7e <- 00 [2.8]
+	; STX $01
 fe00fc -> 86 [2.8] a:0000 x:0000 y:000a s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026710]
 fe00fd -> 01 [2.8]
 fe00fe -> 88 [2.8]
 00bc7b <- 00 [2.8]
 00bc7c <- 00 [2.8]
+	; DEY
 fe00fe -> 88 [2.8] a:0000 x:0000 y:000a s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026735]
 fe00ff -> b7 [2.8]
+	; LDA [$05], y
 fe00ff -> b7 [2.8] a:0000 x:0000 y:0009 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026745]
 fe0100 -> 05 [2.8]
 fe0101 -> aa [2.8]
@@ -437,10 +469,13 @@ fe0101 -> aa [2.8]
 00bc81 -> 7d [2.8]
 7dfe65 -> 00 [2.8]
 7dfe66 -> fc [2.8]
+	; TAX
 fe0101 -> aa [2.8] a:fc00 x:0000 y:0009 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026785]
 fe0102 -> 88 [2.8]
+	; DEY
 fe0102 -> 88 [2.8] a:fc00 x:fc00 y:0009 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026795]
 fe0103 -> b7 [2.8]
+	; LDA [$05], y
 fe0103 -> b7 [2.8] a:fc00 x:fc00 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026805]
 fe0104 -> 05 [2.8]
 fe0105 -> 85 [2.8]
@@ -449,26 +484,32 @@ fe0105 -> 85 [2.8]
 00bc81 -> 7d [2.8]
 7dfe64 -> 00 [2.8]
 7dfe65 -> 00 [2.8]
+	; STA $05
 fe0105 -> 85 [2.8] a:0000 x:fc00 y:0008 s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026845]
 fe0106 -> 05 [2.8]
 fe0107 -> 86 [2.8]
 00bc7f <- 00 [2.8]
 00bc80 <- 00 [2.8]
+	; STX $06
 fe0107 -> 86 [2.8] a:0000 x:fc00 y:0008 s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026870]
 fe0108 -> 06 [2.8]
 fe0109 -> a3 [2.8]
 00bc80 <- 00 [2.8]
 00bc81 <- fc [2.8]
+	; LDA 2, s
 fe0109 -> a3 [2.8] a:0000 x:fc00 y:0008 s:bc76 e:0 p:02 db:01 pb:fe d:bc7a [tot:491026895]
 fe010a -> 02 [2.8]
 fe010b -> 29 [2.8]
 00bc78 -> 09 [2.8]
 00bc79 -> 9e [2.8]
+	; AND $00ff
 fe010b -> 29 [2.8] a:9e09 x:fc00 y:0008 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026920]
 fe010c -> ff [2.8]
 fe010d -> 00 [2.8]
+	; BEQ $1b [not taken]
 fe010e -> f0 [2.8] a:0009 x:fc00 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026935]
 fe010f -> 1b [2.8]
+	; CMP [$05]
 fe0110 -> c7 [2.8] a:0009 x:fc00 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491026945]
 fe0111 -> 05 [2.8]
 fe0112 -> b0 [2.8]
@@ -477,14 +518,19 @@ fe0112 -> b0 [2.8]
 00bc81 -> fc [2.8]
 fc0000 -> 30 [2.8]
 fc0001 -> 00 [2.8]
+	; BCS $17 [not taken]
 fe0112 -> b0 [2.8] a:0009 x:fc00 y:0008 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026985]
 fe0113 -> 17 [2.8]
+	; ASL
 fe0114 -> 0a [2.8] a:0009 x:fc00 y:0008 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491026995]
 fe0115 -> 0a [2.8]
+	; ASL
 fe0115 -> 0a [2.8] a:0012 x:fc00 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027005]
 fe0116 -> a8 [2.8]
+	; TAY
 fe0116 -> a8 [2.8] a:0024 x:fc00 y:0008 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027015]
 fe0117 -> b7 [2.8]
+	; LDA [$05], y
 fe0117 -> b7 [2.8] a:0024 x:fc00 y:0024 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027025]
 fe0118 -> 05 [2.8]
 fe0119 -> aa [2.8]
@@ -493,10 +539,13 @@ fe0119 -> aa [2.8]
 00bc81 -> fc [2.8]
 fc0024 -> 22 [2.8]
 fc0025 -> 05 [2.8]
+	; TAX
 fe0119 -> aa [2.8] a:0522 x:fc00 y:0024 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027070]
 fe011a -> c8 [2.8]
+	; INY
 fe011a -> c8 [2.8] a:0522 x:0522 y:0024 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027080]
 fe011b -> b7 [2.8]
+	; LDA [$05], y
 fe011b -> b7 [2.8] a:0522 x:0522 y:0025 s:bc76 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027090]
 fe011c -> 05 [2.8]
 fe011d -> 85 [2.8]
@@ -505,42 +554,57 @@ fe011d -> 85 [2.8]
 00bc81 -> fc [2.8]
 fc0025 -> 05 [2.8]
 fc0026 -> fc [2.8]
+	; STA $06
 fe011d -> 85 [2.8] a:fc05 x:0522 y:0025 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491027130]
 fe011e -> 06 [2.8]
 fe011f -> 86 [2.8]
 00bc80 <- 05 [2.8]
 00bc81 <- fc [2.8]
+	; STX $05
 fe011f -> 86 [2.8] a:fc05 x:0522 y:0025 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491027160]
 fe0120 -> 05 [2.8]
 fe0121 -> fa [2.8]
 00bc7f <- 22 [2.8]
 00bc80 <- 05 [2.8]
+	; PLX
 fe0121 -> fa [2.8] a:fc05 x:0522 y:0025 s:bc76 e:0 p:80 db:01 pb:fe d:bc7a [tot:491027185]
 fe0122 -> 2b [2.8]
 fe0122 -> 2b [2.8]
 00bc77 -> 02 [2.8]
 00bc78 -> 09 [2.8]
+	; PLD
 fe0122 -> 2b [2.8] a:fc05 x:0902 y:0025 s:bc78 e:0 p:00 db:01 pb:fe d:bc7a [tot:491027210]
 fe0123 -> 68 [2.8]
 fe0123 -> 68 [2.8]
 00bc79 -> 9e [2.8]
 00bc7a -> bc [2.8]
+	; PLA
 fe0123 -> 68 [2.8] a:fc05 x:0902 y:0025 s:bc7a e:0 p:80 db:01 pb:fe d:bc9e [tot:491027235]
 fe0124 -> 7a [2.8]
 fe0124 -> 7a [2.8]
 00bc7b -> 00 [2.8]
 00bc7c -> 00 [2.8]
+	; PLY
 fe0124 -> 7a [2.8] a:0000 x:0902 y:0025 s:bc7c e:0 p:02 db:01 pb:fe d:bc9e [tot:491027260]
 fe0125 -> 6b [2.8]
 fe0125 -> 6b [2.8]
 00bc7d -> 00 [2.8]
 00bc7e -> 00 [2.8]
+	; RTL
 fe0125 -> 6b [2.8] a:0000 x:0902 y:0000 s:bc7e e:0 p:02 db:01 pb:fe d:bc9e [tot:491027285]
 fe0126 -> a2 [2.8]
 fe0127 -> 01 [2.8]
 00bc7f -> 22 [2.8]
 00bc80 -> 05 [2.8]
 00bc81 -> fc [2.8]
+
+;
+; Entry point for NewHandle
+;
+; stack pointer is now three lower than it was upon entry into the tool locator.
+;
+
+	; JSL link	; "Fix stack etc."
 fc0523 -> 22 [2.8] a:0000 x:0902 y:0000 s:bc81 e:0 p:02 db:01 pb:fc d:bc9e [tot:491027315]
 fc0524 -> 88 [2.8]
 fc0525 -> 16 [2.8]
@@ -549,88 +613,122 @@ fc0525 -> 16 [2.8]
 fc0526 -> e1 [2.8]
 00bc80 <- 05 [2.8]
 00bc7f <- 26 [2.8]
+
+;
+; Indirect entry for link
+;
+
 e11688 -> 5c [2.8] a:0000 x:0902 y:0000 s:bc7e e:0 p:02 db:01 pb:e1 d:bc9e [tot:491027360]
 e11689 -> 99 [2.8]
 e1168a -> 01 [2.8]
 e1168b -> fc [2.8]
+
+;
+; XLink
+;
+	; txa
 fc0199 -> 8a [2.8] a:0000 x:0902 y:0000 s:bc7e e:0 p:02 db:01 pb:fc d:bc9e [tot:491027380]
 fc019a -> eb [2.8]
+	; xba
 fc019a -> eb [2.8] a:0902 x:0902 y:0000 s:bc7e e:0 p:00 db:01 pb:fc d:bc9e [tot:491027390]
 fc019b -> e2 [2.8]
 fc019b -> e2 [2.8]
+	; sep #$30	; "Into 8 bit mode"
 fc019b -> e2 [2.8] a:0209 x:0902 y:0000 s:bc7e e:0 p:00 db:01 pb:fc d:bc9e [tot:491027405]
 fc019c -> 30 [2.8]
 fc019d -> 29 [2.8]
+	; and #$ff
 fc019d -> 29 [2.8] a:0209 x:0002 y:0000 s:bc7e e:0 p:30 db:01 pb:fc d:bc9e [tot:491027420]
 fc019e -> ff [2.8]
+	; tax		; "X = Index for parm count"
 fc019f -> aa [2.8] a:0209 x:0002 y:0000 s:bc7e e:0 p:30 db:01 pb:fc d:bc9e [tot:491027430]
 fc01a0 -> a9 [2.8]
+	; lda $#e1	; "Bank reg for later"
 fc01a0 -> a9 [2.8] a:0209 x:0009 y:0000 s:bc7e e:0 p:30 db:01 pb:fc d:bc9e [tot:491027440]
 fc01a1 -> e1 [2.8]
+	; pha
 fc01a2 -> 48 [2.8] a:02e1 x:0009 y:0000 s:bc7e e:0 p:b0 db:01 pb:fc d:bc9e [tot:491027450]
 fc01a3 -> bf [2.8]
 00bc7e <- e1 [2.8]
+	; lda >ParmCnt-1,x	; "Get number of parameters"
 fc01a3 -> bf [2.8] a:02e1 x:0009 y:0000 s:bc7d e:0 p:b0 db:01 pb:fc d:bc9e [tot:491027465]
 fc01a4 -> 0e [2.8]
 fc01a5 -> 01 [2.8]
 fc01a6 -> fc [2.8]
 fc0117 -> 0c [2.8]
+	; rep #$30
 fc01a7 -> c2 [2.8] a:020c x:0009 y:0000 s:bc7d e:0 p:30 db:01 pb:fc d:bc9e [tot:491027490]
 fc01a8 -> 30 [2.8]
 fc01a9 -> fa [2.8]
+	; plx	; "Save return address"
 fc01a9 -> fa [2.8] a:020c x:0009 y:0000 s:bc7d e:0 p:00 db:01 pb:fc d:bc9e [tot:491027505]
 fc01aa -> 7a [2.8]
 fc01aa -> 7a [2.8]
 00bc7e -> e1 [2.8]
 00bc7f -> 26 [2.8]
+	; ply	; "and bank"
 fc01aa -> 7a [2.8] a:020c x:26e1 y:0000 s:bc7f e:0 p:00 db:01 pb:fc d:bc9e [tot:491027530]
 fc01ab -> 29 [2.8]
 fc01ab -> 29 [2.8]
 00bc80 -> 05 [2.8]
 00bc81 -> fc [2.8]
+	; and #$00ff	; "Lower byte valid"
 fc01ab -> 29 [2.8] a:020c x:26e1 y:fc05 s:bc81 e:0 p:80 db:01 pb:fc d:bc9e [tot:491027560]
 fc01ac -> ff [2.8]
 fc01ad -> 00 [2.8]
+	; pha
 fc01ae -> 48 [2.8] a:000c x:26e1 y:fc05 s:bc81 e:0 p:00 db:01 pb:fc d:bc9e [tot:491027575]
 fc01af -> 3b [2.8]
 00bc81 <- 00 [2.8]
 00bc80 <- 0c [2.8]
+	; TSC	; "Pull stack down"
 fc01af -> 3b [2.8] a:000c x:26e1 y:fc05 s:bc7f e:0 p:00 db:01 pb:fc d:bc9e [tot:491027595]
 fc01b0 -> 38 [2.8]
+	; sec
 fc01b0 -> 38 [2.8] a:bc7f x:26e1 y:fc05 s:bc7f e:0 p:80 db:01 pb:fc d:bc9e [tot:491027605]
 fc01b1 -> e9 [2.8]
+	; sbc #ZPSize (#$0024)
 fc01b1 -> e9 [2.8] a:bc7f x:26e1 y:fc05 s:bc7f e:0 p:81 db:01 pb:fc d:bc9e [tot:491027615]
 fc01b2 -> 24 [2.8]
 fc01b3 -> 00 [2.8]
+	; TCS
 fc01b4 -> 1b [2.8] a:bc5b x:26e1 y:fc05 s:bc7f e:0 p:81 db:01 pb:fc d:bc9e [tot:491027630]
 fc01b5 -> 8b [2.8]
+	; PHB
 fc01b5 -> 8b [2.8] a:bc5b x:26e1 y:fc05 s:bc5b e:0 p:81 db:01 pb:fc d:bc9e [tot:491027640]
 fc01b6 -> 0b [2.8]
 00bc5b <- 01 [2.8]
+	; PHD
 fc01b6 -> 0b [2.8] a:bc5b x:26e1 y:fc05 s:bc5a e:0 p:81 db:01 pb:fc d:bc9e [tot:491027655]
 fc01b7 -> 5b [2.8]
 00bc5a <- bc [2.8]
 00bc59 <- 9e [2.8]
+	; TCD
 fc01b7 -> 5b [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:01 pb:fc d:bc9e [tot:491027675]
 fc01b8 -> 64 [2.8]
+	; STZ retry (STZ $23)
 fc01b8 -> 64 [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:01 pb:fc d:bc5b [tot:491027685]
 fc01b9 -> 23 [2.8]
 fc01ba -> 64 [2.8]
 00bc7e <- 00 [2.8]
 00bc7f <- 00 [2.8]
+	; STZ error (STZ $01)	; "Clear the error"
 fc01ba -> 64 [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:01 pb:fc d:bc5b [tot:491027710]
 fc01bb -> 01 [2.8]
 fc01bc -> 5a [2.8]
 00bc5c <- 00 [2.8]
 00bc5d <- 00 [2.8]
+	; PHY	; "Push RTL addr and bank"
 fc01bc -> 5a [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:01 pb:fc d:bc5b [tot:491027735]
 fc01bd -> da [2.8]
 00bc58 <- fc [2.8]
 00bc57 <- 05 [2.8]
+	; PHX
 fc01bd -> da [2.8] a:bc5b x:26e1 y:fc05 s:bc56 e:0 p:81 db:01 pb:fc d:bc5b [tot:491027760]
 fc01be -> 22 [2.8]
 00bc56 <- 26 [2.8]
 00bc55 <- e1 [2.8]
+	; JSL IncBusyFlg
 fc01be -> 22 [2.8] a:bc5b x:26e1 y:fc05 s:bc54 e:0 p:81 db:01 pb:fc d:bc5b [tot:491027780]
 fc01bf -> 64 [2.8]
 fc01c0 -> 00 [2.8]
@@ -639,6 +737,11 @@ fc01c0 -> 00 [2.8]
 fc01c1 -> e1 [2.8]
 00bc53 <- 01 [2.8]
 00bc52 <- c1 [2.8]
+
+;
+; IncBusyFlg
+;
+
 e10064 -> 5c [2.8] a:bc5b x:26e1 y:fc05 s:bc51 e:0 p:81 db:01 pb:e1 d:bc5b [tot:491027825]
 e10065 -> 07 [2.8]
 e10066 -> dd [2.8]
@@ -681,16 +784,29 @@ fcdd17 -> ff [2.8]
 00bc52 -> c1 [2.8]
 00bc53 -> 01 [2.8]
 00bc54 -> fc [2.8]
+
+;
+; Return to very end of XLink
+;
+
+	; PLB	; "B = $E1"
 fc01c2 -> ab [2.8] a:bc5b x:26e1 y:fc05 s:bc54 e:0 p:81 db:01 pb:fc d:bc5b [tot:491028035]
 fc01c3 -> 6b [2.8]
 fc01c3 -> 6b [2.8]
 00bc55 -> e1 [2.8]
+	; RTL
 fc01c3 -> 6b [2.8] a:bc5b x:26e1 y:fc05 s:bc55 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028055]
 fc01c4 -> 22 [2.8]
 fc01c5 -> 68 [2.8]
 00bc56 -> 26 [2.8]
 00bc57 -> 05 [2.8]
 00bc58 -> fc [2.8]
+
+
+;
+; Return from link to NewHandle
+;
+
 fc0527 -> a9 [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028085]
 fc0528 -> ff [2.8]
 fc0529 -> ff [2.8]
