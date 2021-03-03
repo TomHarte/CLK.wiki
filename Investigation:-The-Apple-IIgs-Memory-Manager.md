@@ -275,7 +275,7 @@ Execution appears to occur as:
 ; locationPtr
 ; (ignored, because attributes doesn't specify a fixed address or bank)
 ;
-; bc8c, bc8d:			$0000
+; bc8c, bc8d:			$8000
 ; attributes
 ;
 ; bc8e, bc8f:			$7008
@@ -1057,7 +1057,7 @@ fc053d -> a5 [2.8]
 ; So:
 ;
 ; [bc88–bc8b] = [bc5e–bc61] = locationPtr = 0
-; [bc8c–bc8d] = [bc62–bc63] = attributes = 0
+; [bc8c–bc8d] = [bc62–bc63] = attributes = $8000
 ; [bc8e–bc8f] = [bc64–bc65] = user ID = $7008
 ; [bc90–bc93] = [bc66–bc69] = size requested = $00000024
 ;
