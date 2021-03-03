@@ -807,14 +807,17 @@ fc01c5 -> 68 [2.8]
 ; Return from link to NewHandle
 ;
 
+	; lda #$ffff
 fc0527 -> a9 [2.8] a:bc5b x:26e1 y:fc05 s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028085]
 fc0528 -> ff [2.8]
 fc0529 -> ff [2.8]
+	; sta Owner (sta $09)
 fc052a -> 85 [2.8] a:ffff x:26e1 y:fc05 s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028100]
 fc052b -> 09 [2.8]
 fc052c -> 22 [2.8]
 00bc64 <- ff [2.8]
 00bc65 <- ff [2.8]
+	; jsl GetFree
 fc052c -> 22 [2.8] a:ffff x:26e1 y:fc05 s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028125]
 fc052d -> 9c [2.8]
 fc052e -> 16 [2.8]
@@ -823,6 +826,11 @@ fc052e -> 16 [2.8]
 fc052f -> e1 [2.8]
 00bc57 <- 05 [2.8]
 00bc56 <- 2f [2.8]
+
+;
+; GetFree
+;
+
 e1169c -> 5c [2.8] a:ffff x:26e1 y:fc05 s:bc55 e:0 p:81 db:e1 pb:e1 d:bc5b [tot:491028170]
 e1169d -> 4a [2.8]
 e1169e -> 0e [2.8]
