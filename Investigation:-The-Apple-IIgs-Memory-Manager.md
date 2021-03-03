@@ -190,3 +190,11 @@ That value is loaded from `bc78`/`bc79`; the `09` in `bc78` is actually the `09`
 So: stack corruption?
 
 Value of the direct register is `bc5b`, having been established at 491027685, following some arithmetic to create a new stack frame.  `bc78`/`bc79` aren't touched after that, so option #2 is bad control flow failing to initialise something?
+
+Some places that potentially write to `addr+2`:
+* XCheckFit ('addr2 destroyed');
+* GetNext;
+* GetNextFree; and
+* GetPrevFree.
+
+There is a call to GetNextFree from 491029890, but upon finding a nil pointer to hndl1, it doesn't ever write to addr2.
