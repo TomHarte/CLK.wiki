@@ -1205,6 +1205,15 @@ fc0bf9 -> 0f [2.8]
 00bc54 <- f9 [2.8]
 
 ;
+; This appears to have tried to use |LastHighHandle, e1162c–e1162f, to start a
+; downward search, but from there it got e119e4, which is not currently linked
+; into memory at all.
+;
+; So: the problem could be maintenance of LastHighHandle?
+;
+
+
+;
 ; GetPrevFree
 ;
 
