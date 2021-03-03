@@ -1048,10 +1048,22 @@ fc053d -> a5 [2.8]
 
 [... * 10]
 ;
-; Copies 12 bytes from [d+]$2d to [d+]$03, i.e. what was at bc88–bc93 is now duplicated at bc5e–bc69.
+; Copies 12 bytes from [d+]$2d to [d+]$03, i.e. what was at bc88–bc93 is now
+; duplicated at bc5e–bc69.
+;
+; bc88–bc93 is the original parameter block for NewHandle. It's now accessible
+; from either location.
+;
+; So:
+;
+; [bc88–bc8b] = [bc5e–bc61] = locationPtr = 0
+; [bc8c–bc8d] = [bc62–bc63] = attributes = 0
+; [bc8e–bc8f] = [bc64–bc65] = user ID = $7008
+; [bc90–bc93] = [bc66–bc69] = size requested = $00000024
 ;
 ; Final iteration of loop:
 ;
+; TODO: does this actually work as intended? Why does bc93 appear to be $00 above?
 
 fc0535 -> b5 [2.8] a:0000 x:0000 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029300]
 fc0536 -> 2d [2.8]
