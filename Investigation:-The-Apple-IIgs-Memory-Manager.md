@@ -277,6 +277,7 @@ Execution appears to occur as:
 ;
 ; bc8c, bc8d:			$8000
 ; attributes
+; i.e. "block is temporarily locked down; can't be moved or purged"
 ;
 ; bc8e, bc8f:			$7008
 ; user ID
