@@ -828,45 +828,65 @@ fc052f -> e1 [2.8]
 00bc56 <- 2f [2.8]
 
 ;
-; GetFree
+; Indirect call to GetFree
 ;
 
 e1169c -> 5c [2.8] a:ffff x:26e1 y:fc05 s:bc55 e:0 p:81 db:e1 pb:e1 d:bc5b [tot:491028170]
 e1169d -> 4a [2.8]
 e1169e -> 0e [2.8]
 e1169f -> fc [2.8]
+
+
+;
+; GetFree
+;
+
+	; lda |FreeList	;Get pointer to free handles
 fc0e4a -> ad [2.8] a:ffff x:26e1 y:fc05 s:bc55 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491028190]
 fc0e4b -> 08 [2.8]
 fc0e4c -> 16 [2.8]
 e11608 -> e4 [2.8]
 e11609 -> 19 [2.8]
+	; sta hndl
 fc0e4d -> 85 [2.8] a:19e4 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028215]
 fc0e4e -> 17 [2.8]
 fc0e4f -> ad [2.8]
 00bc72 <- e4 [2.8]
 00bc73 <- 19 [2.8]
+	; lda |FreeList+2
 fc0e4f -> ad [2.8] a:19e4 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028240]
 fc0e50 -> 0a [2.8]
 fc0e51 -> 16 [2.8]
 e1160a -> e1 [2.8]
 e1160b -> 00 [2.8]
+	; sta hndl+2
 fc0e52 -> 85 [2.8] a:00e1 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028265]
 fc0e53 -> 19 [2.8]
 fc0e54 -> 05 [2.8]
 00bc74 <- e1 [2.8]
 00bc75 <- 00 [2.8]
+	; ora hndl	;Nil pointer?
 fc0e54 -> 05 [2.8] a:00e1 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028290]
 fc0e55 -> 17 [2.8]
 fc0e56 -> d0 [2.8]
 00bc72 -> e4 [2.8]
 00bc73 -> 19 [2.8]
+	; bne HndlOk [taken]
 fc0e56 -> d0 [2.8] a:19e5 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028315]
 fc0e57 -> 0e [2.8]
 fc0e58 -> a9 [2.8]
 fc0e58 -> a9 [2.8]
+
+;
+; i.e. hndl is at [$17], i.e. bc72–5, and is now 00e119e4, the first item in the free list.
+; Code has confirmed that it is non-nil (i.e. there was a free handle).
+;
+
+	; ldy #hndl_next	;Get the next handle
 fc0e66 -> a0 [2.8] a:19e5 x:26e1 y:fc05 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028335]
 fc0e67 -> 10 [2.8]
 fc0e68 -> 00 [2.8]
+	; lda [hndl],y
 fc0e69 -> b7 [2.8] a:19e5 x:26e1 y:0010 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028350]
 fc0e6a -> 17 [2.8]
 fc0e6b -> 85 [2.8]
@@ -875,20 +895,25 @@ fc0e6b -> 85 [2.8]
 00bc74 -> e1 [2.8]
 e119f4 -> 0c [2.8]
 e119f5 -> 1a [2.8]
+	; sta hndl1	;Put it in hndl1 and freelist
 fc0e6b -> 85 [2.8] a:1a0c x:26e1 y:0010 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028390]
 fc0e6c -> 0f [2.8]
 fc0e6d -> 8d [2.8]
 00bc6a <- 0c [2.8]
 00bc6b <- 1a [2.8]
+	; sta |FreeList
 fc0e6d -> 8d [2.8] a:1a0c x:26e1 y:0010 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028415]
 fc0e6e -> 08 [2.8]
 fc0e6f -> 16 [2.8]
 e11608 <- 0c [2.8]
 e11609 <- 1a [2.8]
+	; iny
 fc0e70 -> c8 [2.8] a:1a0c x:26e1 y:0010 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028440]
 fc0e71 -> c8 [2.8]
+	; iny
 fc0e71 -> c8 [2.8] a:1a0c x:26e1 y:0011 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028450]
 fc0e72 -> b7 [2.8]
+	; lda [hndl],y
 fc0e72 -> b7 [2.8] a:1a0c x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028460]
 fc0e73 -> 17 [2.8]
 fc0e74 -> 8d [2.8]
@@ -897,21 +922,31 @@ fc0e74 -> 8d [2.8]
 00bc74 -> e1 [2.8]
 e119f6 -> e1 [2.8]
 e119f7 -> 00 [2.8]
+	; sta |FreeList+2
 fc0e74 -> 8d [2.8] a:00e1 x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028505]
 fc0e75 -> 0a [2.8]
 fc0e76 -> 16 [2.8]
 e1160a <- e1 [2.8]
 e1160b <- 00 [2.8]
+	; sta hndl1+2
 fc0e77 -> 85 [2.8] a:00e1 x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028530]
 fc0e78 -> 11 [2.8]
 fc0e79 -> 05 [2.8]
 00bc6c <- e1 [2.8]
 00bc6d <- 00 [2.8]
+	; ora hndl1	;Was it nil?
 fc0e79 -> 05 [2.8] a:00e1 x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028560]
 fc0e7a -> 0f [2.8]
 fc0e7b -> f0 [2.8]
 00bc6a -> 0c [2.8]
 00bc6b -> 1a [2.8]
+	; beq nomore [not taken]
+
+;
+; The head of the free list has now been advanced to 00e11a0c, and this has also been
+; stored to hndl1, which is [$0f], or bc6a–d
+;
+
 fc0e7b -> f0 [2.8] a:1aed x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028585]
 fc0e7c -> 0c [2.8]
 fc0e7d -> a9 [2.8] a:1aed x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028595]
