@@ -941,20 +941,23 @@ fc0e7b -> f0 [2.8]
 00bc6a -> 0c [2.8]
 00bc6b -> 1a [2.8]
 	; beq nomore [not taken]
+fc0e7b -> f0 [2.8] a:1aed x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028585]
+fc0e7c -> 0c [2.8]
 
 ;
 ; The head of the free list has now been advanced to 00e11a0c, and this has also been
 ; stored to hndl1, which is [$0f], or bc6a–d
 ;
 
-fc0e7b -> f0 [2.8] a:1aed x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028585]
-fc0e7c -> 0c [2.8]
+	; lda #nil	;Make its previous nil
 fc0e7d -> a9 [2.8] a:1aed x:26e1 y:0012 s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028595]
 fc0e7e -> 00 [2.8]
 fc0e7f -> 00 [2.8]
+	; ldy #hndl_prev
 fc0e80 -> a0 [2.8] a:0000 x:26e1 y:0012 s:bc55 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491028610]
 fc0e81 -> 0c [2.8]
 fc0e82 -> 00 [2.8]
+	; sta [hndl1],y
 fc0e83 -> 97 [2.8] a:0000 x:26e1 y:000c s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028625]
 fc0e84 -> 0f [2.8]
 fc0e85 -> c8 [2.8]
@@ -963,10 +966,13 @@ fc0e85 -> c8 [2.8]
 00bc6c -> e1 [2.8]
 e11a18 <- 00 [2.8]
 e11a19 <- 00 [2.8]
+	; iny
 fc0e85 -> c8 [2.8] a:0000 x:26e1 y:000c s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028670]
 fc0e86 -> c8 [2.8]
+	; iny
 fc0e86 -> c8 [2.8] a:0000 x:26e1 y:000d s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028680]
 fc0e87 -> 97 [2.8]
+	; sta [hndl1],y
 fc0e87 -> 97 [2.8] a:0000 x:26e1 y:000e s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028690]
 fc0e88 -> 0f [2.8]
 fc0e89 -> 38 [2.8]
@@ -975,119 +981,78 @@ fc0e89 -> 38 [2.8]
 00bc6c -> e1 [2.8]
 e11a1a <- 00 [2.8]
 e11a1b <- 00 [2.8]
+	; sec	;No error
 fc0e89 -> 38 [2.8] a:0000 x:26e1 y:000e s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028730]
 fc0e8a -> 6b [2.8]
+	; rtl
 fc0e8a -> 6b [2.8] a:0000 x:26e1 y:000e s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028740]
 fc0e8b -> a0 [2.8]
 fc0e8c -> 14 [2.8]
 00bc56 -> 2f [2.8]
 00bc57 -> 05 [2.8]
 00bc58 -> fc [2.8]
+
+;
+; Nils out the back pointer from what is now the head of the free list.
+;
+
+;
+; So, upon exiting GetFree:
+;
+; hndl points to a new handle, in which the back pointer is 0 and the forward pointer
+; is still what is now at the head of the free list.
+;
+; the free list has lost its first member. 
+;
+
+
+
+;
+; Return from GetFree to NewHandle
+;
+
+	; bcc full	;Br if err [not taken]
 fc0530 -> 90 [2.8] a:0000 x:26e1 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028770]
 fc0531 -> 25 [2.8]
+	; ldx #10	;Move parameters
 fc0532 -> a2 [2.8] a:0000 x:26e1 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028780]
 fc0533 -> 0a [2.8]
 fc0534 -> 00 [2.8]
+
+
+	; MoveParms	lda parms,x (lda $2d, x)
 fc0535 -> b5 [2.8] a:0000 x:000a y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028795]
 fc0536 -> 2d [2.8]
 fc0537 -> 95 [2.8]
 fc0537 -> 95 [2.8]
 00bc92 -> 00 [2.8]
 00bc93 -> 00 [2.8]
+	; sta addr,x
 fc0537 -> 95 [2.8] a:0000 x:000a y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491028825]
 fc0538 -> 03 [2.8]
 fc0539 -> ca [2.8]
 fc0539 -> ca [2.8]
 00bc68 <- 00 [2.8]
 00bc69 <- 00 [2.8]
+	; dex
 fc0539 -> ca [2.8] a:0000 x:000a y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491028860]
 fc053a -> ca [2.8]
+	; dex
 fc053a -> ca [2.8] a:0000 x:0009 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028870]
 fc053b -> 10 [2.8]
+	; bpl MoveParms
 fc053b -> 10 [2.8] a:0000 x:0008 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028880]
 fc053c -> f8 [2.8]
 fc053d -> a5 [2.8]
 fc053d -> a5 [2.8]
-fc0535 -> b5 [2.8] a:0000 x:0008 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028900]
-fc0536 -> 2d [2.8]
-fc0537 -> 95 [2.8]
-fc0537 -> 95 [2.8]
-00bc90 -> 24 [2.8]
-00bc91 -> 00 [2.8]
-fc0537 -> 95 [2.8] a:0024 x:0008 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028930]
-fc0538 -> 03 [2.8]
-fc0539 -> ca [2.8]
-fc0539 -> ca [2.8]
-00bc66 <- 24 [2.8]
-00bc67 <- 00 [2.8]
-fc0539 -> ca [2.8] a:0024 x:0008 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028960]
-fc053a -> ca [2.8]
-fc053a -> ca [2.8] a:0024 x:0007 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028970]
-fc053b -> 10 [2.8]
-fc053b -> 10 [2.8] a:0024 x:0006 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491028980]
-fc053c -> f8 [2.8]
-fc053d -> a5 [2.8]
-fc053d -> a5 [2.8]
-fc0535 -> b5 [2.8] a:0024 x:0006 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029000]
-fc0536 -> 2d [2.8]
-fc0537 -> 95 [2.8]
-fc0537 -> 95 [2.8]
-00bc8e -> 08 [2.8]
-00bc8f -> 70 [2.8]
-fc0537 -> 95 [2.8] a:7008 x:0006 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029030]
-fc0538 -> 03 [2.8]
-fc0539 -> ca [2.8]
-fc0539 -> ca [2.8]
-00bc64 <- 08 [2.8]
-00bc65 <- 70 [2.8]
-fc0539 -> ca [2.8] a:7008 x:0006 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029060]
-fc053a -> ca [2.8]
-fc053a -> ca [2.8] a:7008 x:0005 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029070]
-fc053b -> 10 [2.8]
-fc053b -> 10 [2.8] a:7008 x:0004 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029080]
-fc053c -> f8 [2.8]
-fc053d -> a5 [2.8]
-fc053d -> a5 [2.8]
-fc0535 -> b5 [2.8] a:7008 x:0004 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029100]
-fc0536 -> 2d [2.8]
-fc0537 -> 95 [2.8]
-fc0537 -> 95 [2.8]
-00bc8c -> 00 [2.8]
-00bc8d -> 80 [2.8]
-fc0537 -> 95 [2.8] a:8000 x:0004 y:000e s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491029130]
-fc0538 -> 03 [2.8]
-fc0539 -> ca [2.8]
-fc0539 -> ca [2.8]
-00bc62 <- 00 [2.8]
-00bc63 <- 80 [2.8]
-fc0539 -> ca [2.8] a:8000 x:0004 y:000e s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491029160]
-fc053a -> ca [2.8]
-fc053a -> ca [2.8] a:8000 x:0003 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029170]
-fc053b -> 10 [2.8]
-fc053b -> 10 [2.8] a:8000 x:0002 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029180]
-fc053c -> f8 [2.8]
-fc053d -> a5 [2.8]
-fc053d -> a5 [2.8]
-fc0535 -> b5 [2.8] a:8000 x:0002 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029200]
-fc0536 -> 2d [2.8]
-fc0537 -> 95 [2.8]
-fc0537 -> 95 [2.8]
-00bc8a -> 00 [2.8]
-00bc8b -> 00 [2.8]
-fc0537 -> 95 [2.8] a:0000 x:0002 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029230]
-fc0538 -> 03 [2.8]
-fc0539 -> ca [2.8]
-fc0539 -> ca [2.8]
-00bc60 <- 00 [2.8]
-00bc61 <- 00 [2.8]
-fc0539 -> ca [2.8] a:0000 x:0002 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029260]
-fc053a -> ca [2.8]
-fc053a -> ca [2.8] a:0000 x:0001 y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029270]
-fc053b -> 10 [2.8]
-fc053b -> 10 [2.8] a:0000 x:0000 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029280]
-fc053c -> f8 [2.8]
-fc053d -> a5 [2.8]
-fc053d -> a5 [2.8]
+
+[... * 10]
+;
+; Copies 12 bytes from [d+]$2d to [d+]$03, i.e. what was at bc88–bc93 is now duplicated at bc5e–bc69.
+;
+; Final iteration of loop:
+;
+
 fc0535 -> b5 [2.8] a:0000 x:0000 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029300]
 fc0536 -> 2d [2.8]
 fc0537 -> 95 [2.8]
@@ -1113,6 +1078,9 @@ fc053f -> f0 [2.8]
 00bc65 -> 70 [2.8]
 fc053f -> f0 [2.8] a:7008 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029415]
 fc0540 -> 11 [2.8]
+
+
+
 fc0541 -> a5 [2.8] a:7008 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029425]
 fc0542 -> 0b [2.8]
 fc0543 -> 05 [2.8]
