@@ -1062,8 +1062,6 @@ fc053d -> a5 [2.8]
 ; [bc90–bc93] = [bc66–bc69] = size requested = $00000024
 ;
 ; Final iteration of loop:
-;
-; TODO: does this actually work as intended? Why does bc93 appear to be $00 above?
 
 fc0535 -> b5 [2.8] a:0000 x:0000 y:000e s:bc58 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491029300]
 fc0536 -> 2d [2.8]
@@ -1083,28 +1081,33 @@ fc053a -> ca [2.8] a:0000 x:ffff y:000e s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:
 fc053b -> 10 [2.8]
 fc053b -> 10 [2.8] a:0000 x:fffe y:000e s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491029380]
 fc053c -> f8 [2.8]
+
+
+	lda owner	;If owner = 0 somethings wrong
 fc053d -> a5 [2.8] a:0000 x:fffe y:000e s:bc58 e:0 p:81 db:e1 pb:fc d:bc5b [tot:491029390]
 fc053e -> 09 [2.8]
 fc053f -> f0 [2.8]
 00bc64 -> 08 [2.8]
 00bc65 -> 70 [2.8]
+	beq BadID
 fc053f -> f0 [2.8] a:7008 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029415]
 fc0540 -> 11 [2.8]
-
-
-
+	lda size	;Making an empty handle?
 fc0541 -> a5 [2.8] a:7008 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029425]
 fc0542 -> 0b [2.8]
 fc0543 -> 05 [2.8]
 00bc66 -> 24 [2.8]
 00bc67 -> 00 [2.8]
+	ora size+2
 fc0543 -> 05 [2.8] a:0024 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029455]
 fc0544 -> 0d [2.8]
 fc0545 -> f0 [2.8]
 00bc68 -> 00 [2.8]
 00bc69 -> 00 [2.8]
+	beq MakeEmpty
 fc0545 -> f0 [2.8] a:0024 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029480]
 fc0546 -> 34 [2.8]
+	jsl Search	;Go get the segment
 fc0547 -> 22 [2.8] a:0024 x:fffe y:000e s:bc58 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029490]
 fc0548 -> 90 [2.8]
 fc0549 -> 16 [2.8]
@@ -1113,10 +1116,21 @@ fc0549 -> 16 [2.8]
 fc054a -> e1 [2.8]
 00bc57 <- 05 [2.8]
 00bc56 <- 4a [2.8]
+
+
+;
+; Indirect entry point for Search
+;
+
 e11690 -> 5c [2.8] a:0024 x:fffe y:000e s:bc55 e:0 p:01 db:e1 pb:e1 d:bc5b [tot:491029530]
 e11691 -> f2 [2.8]
 e11692 -> 0a [2.8]
 e11693 -> fc [2.8]
+
+;
+; Entry point for XSearch
+;
+
 fc0af2 -> ee [2.8] a:0024 x:fffe y:000e s:bc55 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029555]
 fc0af3 -> 30 [2.8]
 fc0af4 -> 16 [2.8]
