@@ -1295,3 +1295,7 @@ fc0bfc -> f0 [2.8]
 00bc78 -> 09 [2.8]
 00bc79 -> 9e [2.8]
 ```
+
+## Investigating LastHighHandle
+
+The trace above seems to imply that LastHighHandle has an unexpected value. So the next step is to dig down on that.
