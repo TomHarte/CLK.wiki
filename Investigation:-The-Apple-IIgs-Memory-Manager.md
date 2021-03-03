@@ -181,7 +181,7 @@ Specifically, `e119e4` never appears again (and other losses subsequently occur;
 
 For the next route in: determine the first time that the program counter is in user program and the handle list looks incorrect. Backtrack from there to find the breaking call. Difference that with other instances of the same call to try to find the failing path.
 
-That appears to suggest a first failure in the ROM call that terminates at 491037040. Backtracking from there, the problem seems to occur in `NewHandle`.
+That appears to suggest a first failure in the ROM call that terminates at 491037040. Backtracking from there, the problem seems to occur in a `NewHandle` call that begins at time 491026055; the previous successful call was at 467891275.
 
 ... and, specifically, the first bad dereference possibly traces to 491030230, when a first call to GetHandle has dropped back into the loop from `SearchDown:LoopDF` at its attempt to `lda addr1+2` (i.e. inspect the top word of `addr1` via stack-relative addressing) which loads `$9e09` — an invalid top word in IIgs addressing.
 
