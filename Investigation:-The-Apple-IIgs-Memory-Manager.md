@@ -176,3 +176,15 @@ At first blush, this appears to uncover a position of error.
 The final time that both tests pass is at 492332040. Never again after that are the full 51 handles accounted for; assuming 492351475 is completion of the next list modify which begins at 492351410 (which is probably based on number of steps, and their proximity), one handle is lost.
 
 Specifically, `e119e4` never appears again (and other losses subsequently occur; only 42 handles remain at the point that BRK is reached).
+
+## Differencing
+
+For the next route in: determine the first time that the program counter is in user program and the handle list looks incorrect. Backtrack from there to find the breaking call. Difference that with other instances of the same call to try to find the failing path.
+
+That appears to suggest a first failure in the ROM call that terminates at 491037040. Backtracking from there, the problem seems to occur in `NewHandle`.
+
+... and, specifically, the first bad dereference possibly traces to 491030230, when a first call to GetHandle has dropped back into the loop from `SearchDown:LoopDF` at its attempt to `lda addr1+2` (i.e. inspect the top word of `addr1` via stack-relative addressing) which loads `$9e09` — an invalid top word in IIgs addressing.
+
+That value is loaded from `bc78`/`bc79`; the `09` in `bc78` is actually the `09` from the NewHandle function code, `$0902` and the `9e` in `bc79` was left by a `phd` at time 491026400 which appears to come from a previous stack frame pointer. Both are leftover from the tool locator dispatcher from `fe00c5` that user code reached via the indirection at `e10000`.
+
+So: stack corruption? Based on minor mistakes made previously, to check next: that all of my stack operations are properly sized.
