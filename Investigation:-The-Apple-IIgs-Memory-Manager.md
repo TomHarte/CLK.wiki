@@ -265,6 +265,28 @@ Total: 51
 Execution appears to occur as:
 
 ```
+
+; User code: x = $0902, JSR to $e10000 => call the tool locator, requesting
+; routine NewHandle. Cf. Page 12-35 (i.e. Page 553) of Apple IIGS Toolbox Reference Volume 1.
+;
+; Stack pointer is bc87; therefore the arguments being supplied to NewHandle are:
+;
+; bc88, bc89, bc8a, bc8b:	$00000000
+; locationPtr
+; (ignored, because attributes doesn't specify a fixed address or bank)
+;
+; bc8c, bc8d:			$0000
+; attributes
+;
+; bc8e, bc8f:			$7008
+; user ID
+;
+; bc90, bc91, bc92, bc93:	$00000024
+; requested size
+;
+; bc94, bc95, bc96, bc97
+; (reserved storage for result)
+
 01f1bd -> 22 [2.8] a:0024 x:0902 y:0000 s:bc87 e:0 p:00 db:01 pb:01 d:bc9e [tot:491026055]
 01f1be -> 00 [2.8]
 01f1bf -> 00 [2.8]
@@ -273,10 +295,17 @@ Execution appears to occur as:
 01f1c0 -> e1 [2.8]
 00bc86 <- f1 [2.8]
 00bc85 <- c0 [2.8]
+
+;
+; JMP $fe00c5; jump to the default in-ROM tool locator.
+;
+
 e10000 -> 5c [2.8] a:0024 x:0902 y:0000 s:bc84 e:0 p:00 db:01 pb:e1 d:bc9e [tot:491026095]
 e10001 -> c5 [2.8]
 e10002 -> 00 [2.8]
 e10003 -> fe [2.8]
+
+
 fe00c5 -> f4 [2.8] a:0024 x:0902 y:0000 s:bc84 e:0 p:00 db:01 pb:fe d:bc9e [tot:491026120]
 fe00c6 -> 01 [2.8]
 fe00c7 -> fe [2.8]
