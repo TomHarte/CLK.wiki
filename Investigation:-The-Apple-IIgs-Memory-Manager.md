@@ -1164,6 +1164,12 @@ fc0b0a -> 03 [2.8]
 fc0b0b -> 4c [2.8] a:8000 x:fffe y:000e s:bc55 e:0 p:83 db:e1 pb:fc d:bc5b [tot:491029700]
 fc0b0c -> e6 [2.8]
 fc0b0d -> 0b [2.8]
+
+
+;
+; SearchDownFast
+;
+
 fc0be6 -> 89 [2.8] a:8000 x:fffe y:000e s:bc55 e:0 p:83 db:e1 pb:fc d:bc5b [tot:491029715]
 fc0be7 -> 01 [2.8]
 fc0be8 -> 00 [2.8]
@@ -1197,6 +1203,11 @@ fc0bf9 -> 0f [2.8]
 fc0bf9 -> 0f [2.8]
 00bc55 <- 0b [2.8]
 00bc54 <- f9 [2.8]
+
+;
+; GetPrevFree
+;
+
 fc0f9e -> e2 [2.8] a:19e4 x:fffe y:000e s:bc53 e:0 p:01 db:e1 pb:fc d:bc5b [tot:491029890]
 fc0f9f -> 10 [2.8]
 fc0fa0 -> a5 [2.8]
@@ -1263,6 +1274,12 @@ fc0f9e -> e2 [2.8]
 00bc54 -> f9 [2.8]
 00bc55 -> 0b [2.8]
 00bc55 -> 0b [2.8]
+
+;	Probable point of failure:
+;
+;	lda addr1+2	;If bank 0 DF - 1 done
+;
+;	... but nobody has written there yet?
 fc0bfa -> a5 [2.8] a:0000 x:00fe y:000e s:bc55 e:0 p:03 db:e1 pb:fc d:bc5b [tot:491030230]
 fc0bfb -> 1d [2.8]
 fc0bfc -> f0 [2.8]
