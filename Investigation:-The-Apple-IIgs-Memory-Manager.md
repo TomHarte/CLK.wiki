@@ -201,7 +201,7 @@ There is a call to GetNextFree from 491029890, but upon finding a nil pointer to
 
 ### Current Trace
 
-Memory manager stat upon entry to the failing call is:
+Memory manager state upon entry to the failing call is:
 
 ```
 Number of banks: 128
