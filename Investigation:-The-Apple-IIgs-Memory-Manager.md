@@ -1302,13 +1302,22 @@ The trace above seems to imply that LastHighHandle has an unexpected value. So t
 
 Discovered, a comment in CheckRecent:
 
-> *** Removed this BRA 14-Sep-91 DAL.  Memory Manager was exploding if the
-> *** high and low hints "crossed," then became equal, and then somebody
-> *** disposed of the handle that both hints were pointing at.  Only the
-> *** low one was getting bumped, leaving us with a high hint that was
-> *** actually the first handle on the free list (so the backwards link is
-> *** nil)!  If the very next NewHandle was for non-fixed memory, it would
-> *** get Very Confused when finding a nil backwards link on what should be
-> *** a valid used handle.
+    *** Removed this BRA 14-Sep-91 DAL.  Memory Manager was exploding if the
+    *** high and low hints "crossed," then became equal, and then somebody
+    *** disposed of the handle that both hints were pointing at.  Only the
+    *** low one was getting bumped, leaving us with a high hint that was
+    *** actually the first handle on the free list (so the backwards link is
+    *** nil)!  If the very next NewHandle was for non-fixed memory, it would
+    *** get Very Confused when finding a nil backwards link on what should be
+    *** a valid used handle.
 
 The high-and-low crossing thing doesn't seem relevant, but everything from "leaving us with a high hint that was actually..." is exactly the issue diagnosed above. `LastHighHandle` does somehow point to the first handle on the free list, such that the backwards link is nil, and the next NewHandle is for non-fixed memory.
+
+First stop was a routine called `CheckRecent` which resides at `fc1464`; it appears to do the right thing.
+
+Looking for when `LastHighHandle` is written to, the relevant writes seem to be (times on the right):
+
+    e1162c <- e4 [483807080]
+    e1162d <- 19 [483807085]
+    e1162e <- e1 [483807160]
+    e1162f <- 00 [483807165]
