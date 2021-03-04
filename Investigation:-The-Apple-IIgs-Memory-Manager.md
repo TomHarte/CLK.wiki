@@ -1299,3 +1299,16 @@ fc0bfc -> f0 [2.8]
 ## Investigating LastHighHandle
 
 The trace above seems to imply that LastHighHandle has an unexpected value. So the next step is to dig down on that.
+
+Discovered, a comment in CheckRecent:
+
+> *** Removed this BRA 14-Sep-91 DAL.  Memory Manager was exploding if the
+> *** high and low hints "crossed," then became equal, and then somebody
+> *** disposed of the handle that both hints were pointing at.  Only the
+> *** low one was getting bumped, leaving us with a high hint that was
+> *** actually the first handle on the free list (so the backwards link is
+> *** nil)!  If the very next NewHandle was for non-fixed memory, it would
+> *** get Very Confused when finding a nil backwards link on what should be
+> *** a valid used handle.
+
+The high-and-low crossing thing doesn't seem relevant, but everything from "leaving us with a high hint that was actually..." is exactly the issue diagnosed above. `LastHighHandle` does somehow point to the first handle on the free list, such that the backwards link is nil, and the next NewHandle is for non-fixed memory.
