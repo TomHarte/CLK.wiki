@@ -121,3 +121,89 @@ In contrast to the majority of video display devices which allow the user variou
                                            T
 
 In the above diagram the internal bus (A-BUS), internal data bus (D-BUS) and physical colour bus (PC-BUS) are shown.
+
+## Pinout
+
+           ┌──────────┴──────────┐
+      ──>──┤ 14M     VCC     PHI ├──>──
+      ──>──┤ D8M            /PHI ├──>──
+      ──>──┤ 8M            /VRAS ├──>──
+      ──>──┤ /RESET        /VMUX ├──>──
+      ──>──┤ /VRAM         /VCAS ├──>──
+      ──>──┤ /VID            /VW ├──>──
+      ──>──┤ /RFSH       /ACCESS ├──>──
+      ──>──┤ /M1                 │
+      ──>──┤ /MREQ               │
+      ──>──┤ /IOREQ              │
+      ──>──┤ /WR           /VIRQ ├──>──
+           │                     │
+      ─<─>─┤ UA0            UA8  ├──>──
+      ─<─>─┤ UA1            UA9  ├──>──
+      ─<─>─┤ UA2            UA10 ├──>──
+      ─<─>─┤ UA3            UA11 ├──>──
+      ─<─>─┤ UA4            UA12 ├──>──
+      ─<─>─┤ UA5            UA13 ├──>──
+      ─<─>─┤ UA6            UA14 ├──>──
+      ─<─>─┤ UA7            UA15 ├──>──
+           │                     │
+      ─<─>─┤ UD0             PC0 ├──>──
+      ─<─>─┤ UD1             PC1 ├──>──
+      ─<─>─┤ UD2             PC2 ├──>──
+      ─<─>─┤ UD3             PC3 ├──>──
+      ─<─>─┤ UD4             PC4 ├──>──
+      ─<─>─┤ UD5             PC5 ├──>──
+      ─<─>─┤ UD6             PC6 ├──>──
+      ─<─>─┤ UD7             PC7 ├──>──
+           │                     │
+      ──>──┤ /EXTC           VC1 ├──>──
+      ──>──┤ EC0           /BLNK ├──>──
+      ──>──┤ EC1             H/2 ├──>──
+      ──>──┤ EC2          /BURST ├──>──
+      ──>──┤ ED3          /HSYNC ├──>──
+           │              /VSYNC ├──>──
+      ──>──┤ 4.433M       7805Hz ├──>──
+           │         GND         │
+           └──────────┬──────────┘
+
+* 2 pins spare for TEST
+* 7805Hz might be released if more test pins are required
+
+## Signal Description
+
+| | |
+|-|-|
+|14M|Input. 14.3Mhz master video clock.|
+|8M|Input. 8Mhz (or 12Mhz) master processor clock.|
+|D8M|Input. Delayed 8Mhz (or 12Mhz).|
+|/RESET|Input. Reset input from sound chip (phased to /M1).|
+|/VRAM|Input. Active low if Z80 requesting access to video RAM.|
+|/VIO| Input. Active low if Z80 requesting to write to VDC registers (Address 0H80–0H8F gated with /IORQ).|
+|/RFSH|Input. Active low if Z80 refreshing memory.|
+|/M1|Input. Active low if Z80 opcode fetch.|
+|/MREQ|Input. Active low if Z80 accessing memory.|
+|/IORQ|Input. Active low if Z80 accessing IO.|
+|/WR|Input. Active low if Z80 writing to RAM or IO.|
+|/VRAS|LSTTL output. Active low RAS strobe to video memory.|
+|/VMUX|LSTTL output. MUX strobe to video RAM multiplexers.|
+|/VCAS|LSTTL output. Active low CAS strobe to video memory.|
+|/VW|LSTTL output. Active low write strobe of video memory.|
+|/VACCESS|LSTTL output. Active low if Z80 accessing video RAM or video registers. Used to control external buffers.|
+|PHI|FAST LSTTL output. Z80 clock.|
+|/PHI|FAST LSTTL output. Inverted Z80 clock.|
+|/VIRQ|LSTTL output. Active low if video interrupt requested.|
+|UA0–UA7|LSTTL drive tri-state input/output. Low address bus. (8 lines)|
+|UA8–UA15|LSTTL drive tri-state output. High address bus. (8 lines)|
+|UD0–UD7|LSTTL drive tri-state input/output. Data bus. (8 lines)|
+|/EXTC|Input. Active low to request external colour input.|
+|EC0–EC3|Input. Active high. External colour input. (4 lines)|
+|PC0–PC7|LSTTL output. 8-bit colour output. (8 lines)|
+|/HSYNC|LSTTL output. Active low horizontal sync.|
+|/VSYNC|LSTTL output. Active low vertical sync.|
+|/BURST|LSTTL output. Active low colour burst strobe.|
+|/VC1|LSTTL output. General purpose output. (Used for colour kill.)|
+|/BLNK|LSTTL output. Active low for video blanking.|
+|H/2|LSTTL output. Used by PAL modulator.|
+|VCC|Power input at 5V.|
+|GND|Ground connection.|
+|4.433M|LSTTL output. Divided by 4*72*2 to give 7805Hz.|
+|7805|LSTTL output. ???|
