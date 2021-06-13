@@ -207,3 +207,80 @@ In the above diagram the internal bus (A-BUS), internal data bus (D-BUS) and phy
 |GND|Ground connection.|
 |4.433M|LSTTL output. Divided by 4*72*2 to give 7805Hz.|
 |7805|LSTTL output. ???|
+
+## External Timing
+
+Timings related to 14M clock.
+
+                  ─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐
+      14M          └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─
+                   ┌─────────────────────────────────────────────────────────────
+      /RESET      ─┘
+
+      T states from reset (mod 16)
+                  ─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─
+                   └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
+                  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
+
+Ideal dynamic RAM timing signals with no Z80 access.
+
+      UA0–UA15    XXXX<--  stable  -->XXXX<--  stable  -->XXXXXXXXXXXXXXXXXXXXXXXX
+      UD0–UD7     XXXXXXXXXXXXXXXXXX<IN>XXXXXXXXXXXXXXXX<IN>XXXXXXXXXXXXXXXXXXXXXX
+
+                  ───────┐           ┌───────┐           ┌─────────────────────
+      /VRAS              └───────────┘       └───────────┘
+                  ─────────┐           ┌───────┐           ┌───────────────────
+      /VMUX                └───────────┘       └───────────┘
+                  ───────────┐       ┌───────────┐       ┌─────────────────────
+      /VCAS                  └───────┘           └───────┘
+                  ─────────────────────────────────────────────────────────────
+      /ACCESS
+                  ─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─
+                   └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
+                  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
+
+_Transcribers note: my reading of the above is that it is intended to show:_
+_* /VRAS going active on the leading edges of cycles 2 and 7, inactive on the leading edges of cycles 5 and 10;_
+_* /VMUX going active and inactive half a cycle after /VRAS;_
+_* /VCAS going active a cycle laster than /VRAS but inactive simultaneously with it;_
+_* UAx being stable from the leading edge of cycle 1 until the leading edge of cycle 5, and again from the leading edge of cycle 6 until the leading edge of cycle 10;_
+_* UDx being sampled around the leading edge of cycle 5 and the leading edge of cycle 10; and_
+_* /ACCESS is inactive for the entire period._
+
+Ideal dynamic RAM timing signals with Z80 access for video write.
+
+      UA0–UA15    XXXX<--  stable  -->XXXX<--  stable  -->X<- supplied by Z80 ->XXX
+      UD0–UD7     XXXXXXXXXXXXXXXXXX<IN>XXXXXXXXXXXXXXXX<IN>X<-supplied by Z80->XXX
+
+                  ───────┐           ┌───────┐           ┌───────┐               ┌─
+      /VRAS              └───────────┘       └───────────┘       └───────────────┘  
+                  ─────────┐           ┌───────┐           ┌───────┐
+      /VMUX                └───────────┘       └───────────┘       └───────────────
+                  ───────────┐       ┌───────────┐       ┌───────────┐           ┌─
+      /VCAS                  └───────┘           └───────┘           └───────────┘
+                  ───────────────────────────────────────┐                       ┌─
+      /VW                                                └───────────────────────┘
+                  ───────────────────────────────────────┐                       ┌─
+      /ACCESS                                            └───────────────────────┘
+                  ─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─
+                   └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
+                  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
+
+_Transcribers note: i.e. activity is the same as before up until the leading edge of cycle 10, but now:_
+_* /VRAS, /VMUX and /VCAS signal an extra video address from the leading edge of cycle 12;_
+_* /VW now signals a write from the leading edge of cycle 10 until the end of the 16-cycle window;_
+_* /ACCESS signals for the same period as /VW; and_
+_* UAx and UDx are passed through from/to the Z80._
+
+Physical colour output.
+
+      Pixel data stable
+      (2c mode)   <──><──><──><──><──><──><──><──><──><──><──><──><──><──><──><──>
+      (4c mode)   <──────><──────><──────><──────><──────><──────><──────><──────>
+      (16c mode)  <──────────────><──────────────><──────────────><──────────────>
+      (256c mode) <──────────────────────────────><──────────────────────────────>
+                  ─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─┐ ┌─
+                   └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
+                  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
+
+16 t-states make up a memory cycle — an M-cycle. There are 57 M-cycles (or 912 t-states) in a scanline.
