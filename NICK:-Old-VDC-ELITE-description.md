@@ -239,13 +239,13 @@ Ideal dynamic RAM timing signals with no Z80 access.
                    └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
                   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
 
-_Transcribers note: my reading of the above is that it is intended to show:_
-_* /VRAS going active on the leading edges of cycles 2 and 7, inactive on the leading edges of cycles 5 and 10;_
-_* /VMUX going active and inactive half a cycle after /VRAS;_
-_* /VCAS going active a cycle laster than /VRAS but inactive simultaneously with it;_
-_* UAx being stable from the leading edge of cycle 1 until the leading edge of cycle 5, and again from the leading edge of cycle 6 until the leading edge of cycle 10;_
-_* UDx being sampled around the leading edge of cycle 5 and the leading edge of cycle 10; and_
-_* /ACCESS is inactive for the entire period._
+_Transcriber's note: my reading of the above is that it is intended to show:_
+* _/VRAS going active on the leading edges of cycles 2 and 7, inactive on the leading edges of cycles 5 and 10;_
+* _/VMUX going active and inactive half a cycle after /VRAS;_
+* _/VCAS going active a cycle laster than /VRAS but inactive simultaneously with it;_
+* _UAx being stable from the leading edge of cycle 1 until the leading edge of cycle 5, and again from the leading edge of cycle 6 until the leading edge of cycle 10;_
+* _UDx being sampled around the leading edge of cycle 5 and the leading edge of cycle 10; and_
+* _/ACCESS is inactive for the entire period._
 
 Ideal dynamic RAM timing signals with Z80 access for video write.
 
@@ -266,11 +266,11 @@ Ideal dynamic RAM timing signals with Z80 access for video write.
                    └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘
                   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
 
-_Transcribers note: i.e. activity is the same as before up until the leading edge of cycle 10, but now:_
-_* /VRAS, /VMUX and /VCAS signal an extra video address from the leading edge of cycle 12;_
-_* /VW now signals a write from the leading edge of cycle 10 until the end of the 16-cycle window;_
-_* /ACCESS signals for the same period as /VW; and_
-_* UAx and UDx are passed through from/to the Z80._
+_Transcriber's note: i.e. activity is the same as before up until the leading edge of cycle 10, but now:_
+* _/VRAS, /VMUX and /VCAS signal an extra video address from the leading edge of cycle 12;_
+* _/VW now signals a write from the leading edge of cycle 10 until the end of the 16-cycle window;_
+* _/ACCESS signals for the same period as /VW; and_
+* _UAx and UDx are passed through from/to the Z80._
 
 Physical colour output.
 
