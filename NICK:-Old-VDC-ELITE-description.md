@@ -1,4 +1,4 @@
-_This is transcribed from a PDF with the file name as per the title_
+_This is transcribed from a PDF with the file name as per the title. All text not in italics is present on the original document._
 
 THIS IS OLD INFORMATION BUT MAY BE OF USE.
 
