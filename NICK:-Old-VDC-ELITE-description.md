@@ -438,3 +438,206 @@ The possible video modes are:
 Note that all these modes may be mixed on the same screen and that one has the choice of 2-C, 4-C, 16-C and 256-C colour modes for PIXEL, LPIXEL, CH256, CH128 and CH64 modes. Also note the special interpretation of certain bits of display data described below.
 
 Details of bus use during a memory cycle in the various modes:
+
+### PIXEL
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD1(15...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+BUF1 and BUF2 are loaded sequentially into the shift register and clocked out MSB first i.e.: both are display bytes. The line data pointer LD1 is incremented twice in each memory cycle. Screen data is fetched from memory and the LD1 counter is incremented only in the active part of the display i.e.: between the left and right margins of a scanline. The scanline count loaded at the beginning of the PIXEL modeline determines how many scanlines this mode lasts for.
+
+### ATTR
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD2(15...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+Cell based (Spectrum type) graphics. LD1 is used as a pointer to the colour array (paper and ink colours) and LD2 points at 2-C pixel data i.e.: the display bytes. LD2 is incremented once every memory cycle while the display is active and keeps incrementing for all scanlines in the modeline. LD1 restarts from the same address for each scanline so attribute data in BUF1 applies to cells which are 8 bits wide and have a depth of the number of scanlines in the modeline.
+
+### CH256
+
+The character modes involve indirection through the character font. A different font may be defined for each modeline and line-by-line vertical scrolling is obtained by offsetting the original index.
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD2(7...0),BUF1(7...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+LD1 is reloaded at the start of each scanline and acts as a pointer into a section of RAM containing the indices of the characters to be displayed. It is incremented once in each memory cycle. LD2 is a pointer into the character font to be used and is incremented at the start of each scanline (it points to a row of a character in the font). Thus the font consists of 256 bytes defining the first row of each character and then another 256 bytes for the next row of each character, etc. If the characters are 9 lines deep this requires 2304 bytes of character font (256*9). The data in BUF2 is loaded into the shift register.
+
+### CH128
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD2(8...0),BUF1(6...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+This is basically the same as 256 character font mode but note that the font for 128 9-line-deep characters only requires 1152 bytes of memory.
+
+### CH64
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD2(9...0),BUF1(5...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+This is basically the same as 256 character font mode but note that the font for 64 9-line-deep characters only requires 576 bytes of memory.
+
+### LPIXEL
+
+| | | |
+|-|-|-|
+||/VDC1|/VDC2|
+|Address|LD1(15...0)|LD1(15...0)|
+|Data into|BUF1(7...0)|BUF2(7...0)|
+
+This is much the same as the PIXEL mode except that the LD1 pointer is only incremented once in each memory cycle and the BUF2 data is not used. This gives half the horizontal resolution of the PIXEL mode.
+
+### VSYNC
+
+No use is made of the information loaded from memory. It is equivalent to the LPIXEL mode.
+
+## The Line Parameter Registers
+
+### SC
+
+This is a 2's complement count of the number of scanlines in the modeline. i.e.: 0FFH for one scanline in modeline (i.e.: one line of graphics).
+
+### MB
+
+#### d7
+If set this takes the VIRQ line low.
+
+#### (d6, d5)
+Defines the colour mode:
+
+*00 2-C*. Two colour mode. If a bit in the byte of display data is a 1 a pixel of logical colour #1 is output and if 0 a pixel of logical colour #0. The bits are output to the screen in the following order:
+
+    ┌────┬────┬────┬────┬────┬────┬────┬────┐
+    │ d7 │ d6 │ d5 │ d4 │ d3 │ d2 │ d0 │ d0 │
+    └────┴────┴────┴────┴────┴────┴────┴────┘
+
+*01 4C*. Four colour mode. Pairs of bits in the byte of display data define the colour of the pixel displayed. 00 for logical colour #0, 01 for logical colour #1, 10 for logical colour #2 and 11 for logical colour #3. The pixels are displayed in the following order:
+
+    ┌──────────┬──────────┬──────────┬──────────┐
+    │ (d7, d3) │ (d6, d2) │ (d5, d1) │ (d4, d0) │
+    └──────────┴──────────┴──────────┴──────────┘
+
+*10 16-C*. Sixteen colour mode. Groups of 4 bits in the byte of display data define the colour of the pixel displayed. 0000 for logical colour #0 up to 1111 for logical colour #15. The pixels are displayed in the following order:
+
+    ┌──────────────────┬──────────────────┐
+    │ (d7, d5, d3, d1) │ (d6, d4, d2, d0) │
+    └──────────────────┴──────────────────┘
+
+Note that the logical colours #0 to #7 have 8-bit values loaded from the line parameter table at the start of each scanline but that logical colours #8 to #15 have 8-bit values defined as follows:
+
+    logical colour #8  = (f4, f3, f2, f2, f0, 0, 0, 0)
+    logical colour #9  = (f4, f3, f2, f2, f0, 0, 0, 1)
+    ...
+    logical colour #15 = (f4, f3, f2, f2, f0, 1, 1, 1)
+
+where (f4, f3, f2, f1, f0) are the low 5 bits of the FIXBIAS register.
+
+*11 256-C* Two hundred and fifty six colour mode. In this mode the byte of display data defines the colour of a single display pixel.
+
+The actual colour produced is as follows:
+
+    RED   = [b0]*(4/7) + [b3]*(2/7) + [b6]*(1/7)
+    GREEN = [b1]*(4/7) + [b4]*(2/7) + [b7]*(1/7)
+    BLUE  = [b3]*(2/3) + [b5]*(1/3)
+
+#### d4
+
+= 0 for /VRES. In VRES mode the LD1 and LD2 data pointers are reloaded at the start of each scanline and so the display pattern is repeated for each scanline of the modelines.
+
+#### (d3, d2, d1)
+Defines the video mode (see above):
+
+* 000 VSYNC mode;
+* 001 PIXEL mode;
+* 010 ATTR mode;
+* 011 CH256 mode;
+* 100 CH128 mode;
+* 101 CH64 mode;
+* 110 unused at present;
+* 111 LPIXEL mode.
+
+#### d0
+If 1 this forces a reload of the line parameter base register. This will normally occur at the end of each video frame.
+
+### LM
+
+#### d7
+
+= 1 for MSBALT i.e.: if the top bit of the display byte is 1 this causes logical colours #2 and #3 to be selected instead of #0 and #1 in the 2-C display mode. If the top bit is 0 logical colours #0 and #1 are used as usual. In both bases the top bit seen by the shift register is forced to 0. This mode is useful in simulating an 80-column VDU in the PIXEL mode. Since the MSB or LHS of any character is 0 for character spacing it can be used to highlight areas of text.
+
+#### d6
+
+= 1 for LSBALT i.e.: if the bottom bit of the display byte is 1 this causes logical colours #4 and #5 to be selected instead of #0 and #1 in the 2-C display mode. If the bottom bit is 0 logical colours #0 and #1 are used as usual. In both cases the bottom bit seen by the shift register is forced to 0. This mode is useful in simulating an 80-column VDU in the PIXEL mode. Since the LSB or RHS of any character is 0 for character spacing it can be used to highlight areas of text.
+
+#### (d5...d0)
+Define the left-hand margin of the active display. In practice this value will not be below 10 for the left-hand edge of the CRT. The display changes from being border colour at the left-hand margin and the display data counters start being incremented. The left-hand margin defines the start of the vertical sync pulse in the VSYNC video mode.
+
+### RM
+
+#### d7
+ALTIND1. If a 2-C character mode is selected this will cause characters with an index above 080H to have a paper of logical colour #2 and an ink of logical colour #3 instead of #0 and #1.
+
+#### d6
+ALTIND0 If a 2-C character mode is selected this will cause characters which have their next-to-most-significant bit set to swap logical colours as follows:
+
+* #0 -> #4
+* #1 -> #5
+* #2 -> #6
+* #3 -> #7
+
+#### d5...d0
+These bits define the right-hand-side of the active display. The maximum value is normally 54 for the right-hand edge of the CRT. The display returns to the border colour at the right-hand margin and the line data pointers are not incremented until the next left-hand margin. In the VSYNC video mode the right-hand margin defines the end of the vertical sync pulse.
+
+### LD1L
+This 8-bit value defines the starting value of (a7...a0) of the line data pointer LD1.
+
+### LD1H
+This 8-bit value defines the starting value of (a8...a15) of the line data pointer LD1.
+
+LD1 is used as a pointer to the next byte of display data in the PIXEL and LPIXEL modes. In the CH256, CH128 and CH64 modes it is the index of a character in the character font. In the ATTR mode it points to attribute information.
+
+### LD2L
+This 8-bit value defines the starting value of (a7...a0) of the line data pointer LD2.
+
+### LD2H
+This 8-bit value defines the starting value of (a8...a15) of the line data pointer LD2.
+
+LD2 is used as a pointer for pixel information in the ATTR display moed and as a pointer to the character font in the CH256, CH128 and CH64 modes. It is not at present used in the PIXEL and LPIXEL modes but it is hoped that it will define vertical pixel resolution at a later date.
+
+### COL0
+Logical colour #0. This is the paper colour in C-2 modes though note the exceptions above.
+
+### COL1
+Logical colour #1. This is the ink colour in C-2 modes though note the exceptions above.
+
+### COL2
+Logical colour #2 (Alternate paper).
+
+### COL3
+Logical colour #3 (Alternate ink).
+
+### COL4
+Logical colour #4.
+
+### COL5
+Logical colour #5.
+
+### COL6
+Logical colour #6.
+
+### COL7
+Logical colour #7.
