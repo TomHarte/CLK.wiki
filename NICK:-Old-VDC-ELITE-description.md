@@ -284,3 +284,83 @@ Physical colour output.
                   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15   0
 
 16 t-states make up a memory cycle — an M-cycle. There are 57 M-cycles (or 912 t-states) in a scanline.
+
+            ┌┬┬┬┬┬┬┬──────────────────────────────────────────────────┬┬┐
+            01234567                                               54 ┘││
+                                                                   55 ─┘│
+                                                                   56 ──┘
+            <──────>         <────── display data ────────────>        <─>
+            line params                                           refresh address
+
+            <───────────────────────── a scanline ──────────────────────>
+               ┌─────────────────────────────────────────────────────────
+     /HSYNC ───┘
+            ─────┐   ┌───────────────────────────────────────────────────
+     /BURST      └───┘
+
+            (can start and stop on any M-cycle) i.e.:
+            ───────────────────────────┐                       ┌─────────
+     /VSYNC                            └───────────────────────┘
+            ┐   
+     /VIRQ  └────────────────────────────────────────────────────────────
+
+Allowable departure from ideal spec (in nS):
+|Name|Transition|Min delay|Max delay|Remarks|
+|--|--|--|--|--|
+|/VRAS|+- -+|10 10|30 30||
+|/VMUX|+- -+|10 10|30 30||
+|/VCAS|+- -+|10 10|30 30||
+|/VW|+- -+|10 10|30 30||
+|/ACCESS|+- -+|10 10|30 30||
+|VRES|-+|-70|70|Apply feedback to FF|
+|RC0–RC7|-+ +-|10 10|40 40|Want consistency here|
+|I.HVID (???)|+- -+|-70 -70|70 70|Apply feedback to FF|
+|EC0–EC3|-+ +-|-70 70|70 70|Apply feedback to FF|
+|/EXTC|-+ +-|-70 70|70 70|Apply feedback to FF|
+|/HSYNC|-+ +-|0 0|400 400||
+|/BURST|-+ +-|0 0|400 400||
+|/VSYNC|-+ +-|0 0|400 400||
+|/VIRQ|+- -+|0 0|400 400||
+
+Other timings are highly conditional on previous inputs and do not lend themselves to expression in the above format. Generally they involve asynchronous signals which are associated with flipflops with feedback. It does not matter which clock transition the changes are clocked in on... only that no indeterminate states are generated i.e.: use feedback.
+
+## Device Operation
+
+There are two master clock inputs. The 14M signal determines the timing of the video display and the 8M signal the clock of the Z80. The two clocks run asynchronously.
+
+The 14M signal is not exactly 14Mhz. It is the pixel dot rate in the highest resolution display modes and allows for a horizontal resolution of 672 pixels. The line period is obtained by dividing the master clock by 912. (A line period consists of 57 memory cycles of 16 master clock periods.)
+
+The 8M signal may be 12Mhz in some machines. It is twice the clock rate of the Z80 and is used to toggle a flip flop which generates the Z80 phi signal. i.e.: 8Mhz for a 4Mhz Z80A and 12Mhz for a 6Mhz Z80B. Clock stretch is achieved by inhibiting this toggle action.
+
+For an NTSC (American) display the master clock is chosen to be four times the colour subcarrier i.e.: 14.318Mhz (3.58Mhz *4) which gives a line period of 63.7µs.
+
+A PAL (UK and German) display has a line period of 64µs which would suggest a master clock of 14.25Mhz. In fact unless this was phaselocked to the 4.433Mhz colour subcarrier a modulated display would show shifting "combing" which greatly degrades display appearance.
+
+There are two possibilities:
+1. The 4.433Mhz is divided by 568 to form a 7805Hz square wave which is used with H/2 to phaselock the master video clock to 14.2375Mhz. This gives a line period of 64.03µs (???).
+2. A 0.89Mhz output is provided which can be used to kick a 4.433Mhz PAL crystel at 1/5th its frequency. In this case the 14M clock is 14.183Mhz and the line period is 63.23µs which would give 280ns chrominance resolution error in a PAL-D receiver.
+
+The SECAM (French) display will probably use a 14.25Mhz master clock though it may prove rather cheaper to use 14.101Mhz.
+
+In the following description timings relate to the NTSC machine with a Z80A processor running at 4Mhz.
+
+The VGC controls Z80 accesses of the SLOW or VIDEO address and data buses. Access of video memory occurs in cycles of 16 master clock periods. There are 57 such cycles in a video scanline and each cycle lasts for 16 master video clock periods. In a memory cycle there are three distinct memory processes. The first two 'slots' are used by the VDC to read data in the video RAM while the last slot may be requested by the Z80 to read from or write to the video RAM (/VRAM) or to write to the VDC registers (/VIO).
+
+     14.318Mhz ┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐
+               ┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└┘└
+               <───5────><───5────><────6─────>
+                 /VDC1     /VDC2      /Z80
+               <──349nS─><──349nS─><───419nS──>
+
+               <────────── 11173nS  ──────────>
+                        memory cycle
+
+In one memory cycle the VDC reads 2 bytes of data from the video RAM and simultaneously clocks out 16, 8, 4, or 2 pixels of previously loaded data to the video display (the number of pixels depends on the display mode).
+
+The Z80 running speed is slowed when it tries to access the video RAM or VDC as it has to wait until a slot is available. In practice the slowing should be about 60% when accessing the video RAM.
+
+It can be assumed that the VIDEO address bus is stable some 50nS after the start of a slot and that the data is read at the end of the slot. Precise hold times for data read are undefined as yet but should be of the order of 20nS.
+
+The hardware generates a /HSYNC pulse of 4.47µS duration every 63.7µs. A colour burst strobe /BURST of 4.47µs (for PAL) is generated 2.23µs after the rising edge of /HSYNC output. /BURST is inhibited in the VSYNC video mode. Note that the /VSYNC output is controlled by the data stored in RAM (see below).
+
+The 16 VDC slots after the beginning of the /HSYNC pulse are used by the VDC to load up 16 registers in the VDC from the LINE PARAMETER table. The last 6 VDC slots in a scanline are used by the VDC to refresh the video RAM. The other VDC slots may be used by the VDC to access display data in RAM.
