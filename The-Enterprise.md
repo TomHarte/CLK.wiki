@@ -8,13 +8,29 @@ Nick is the Enterprise's video chip, offering text and pixel modes at up to 8 bi
 
 Nick provides 57 slots per line, each slot being 16 cycles wide, for a total of 912 cycles/line. In its highest resolution mode it can output one pixel per cycle.
 
-It is stated to be 'phaselocked' with the PAL colour subcarrier on PAL machines; taking that to mean that 912 cycles equates to a slightly-overlong line of exactly 284 colour cycles:
+It is stated to be 'phaselocked' with the PAL colour subcarrier on PAL machines. Two possible timings to achieve this are floated in the preproduction documentation.
+
+### Possibility 1
+
+Taking that to mean that 912 cycles equates to a slightly-overlong line of exactly 284 colour cycles:
 
 1. each line should last 284*64/283.7516 µs = 45440000/709379 µs ≈ 64.06µs;
 2. therefore there are 1000000 / (45440000/709379) = 709379000000/45440000 = 17734475/1136 ≈ 15611.33 lines/second;
 3. which implies an ideal clock rate of 912*17734475/1136 = 1010865075/71 Hz ≈ 14,237,536.27 Hz.
 
 That gives (1010865075/71) / 4000000 = 1010865075/284000000 = 40434603/11360000 ≈ 3.56 Nick cycles for every Z80 cycle.
+
+### Possibility 2
+
+Nick is fed with a clock rate of exactly 1/5th the PAL colour subcarrier, which drives eight separate out-of-phase internal clocks, to produce a pixel clock at 16/5ths the PAL colour subcarrier.
+
+That would imply a pixel clock of 16/5 * 4.43361875Mhz = 14,187,580 Hz.
+
+A 912-cycle line would then take 912/14187580 = 228/3546895 ≈ 64.28 µs; relative to the subcarrier, each would be 912*5/16 = 285 colour cycles long.
+
+#### Which is correct?
+
+Per its documentation, EP128Emu [prefers the former](http://www.ep128.hu/Ep_Emulator_eng.htm), or close enough, providing a table of built-in clock rates that "assume 14237536 Hz as the NICK frequency".
 
 ### Z80 Access
 
