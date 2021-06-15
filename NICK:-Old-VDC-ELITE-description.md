@@ -337,7 +337,7 @@ For an NTSC (American) display the master clock is chosen to be four times the c
 A PAL (UK and German) display has a line period of 64µs which would suggest a master clock of 14.25Mhz. In fact unless this was phaselocked to the 4.433Mhz colour subcarrier a modulated display would show shifting "combing" which greatly degrades display appearance.
 
 There are two possibilities:
-1. The 4.433Mhz is divided by 568 to form a 7805Hz square wave which is used with H/2 to phaselock the master video clock to 14.2375Mhz. This gives a line period of 64.03µs (???).
+1. The 4.433Mhz is divided by 568 to form a 7805Hz square wave which is used with H/2 to phaselock the master video clock to 14.2375Mhz. This gives a line period of 64.06µs.
 2. A 0.89Mhz output is provided which can be used to kick a 4.433Mhz PAL crystel at 1/5th its frequency. In this case the 14M clock is 14.183Mhz and the line period is 63.23µs which would give 280ns chrominance resolution error in a PAL-D receiver.
 
 The SECAM (French) display will probably use a 14.25Mhz master clock though it may prove rather cheaper to use 14.101Mhz.
