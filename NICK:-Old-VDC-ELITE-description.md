@@ -338,7 +338,7 @@ A PAL (UK and German) display has a line period of 64µs which would suggest a m
 
 There are two possibilities:
 1. The 4.433Mhz is divided by 568 to form a 7805Hz square wave which is used with H/2 to phaselock the master video clock to 14.2375Mhz. This gives a line period of 64.06µs.
-2. A 0.89Mhz output is provided which can be used to kick a 4.433Mhz PAL crystel at 1/5th its frequency. In this case the 14M clock is 14.183Mhz and the line period is 63.23µs which would give 280ns chrominance resolution error in a PAL-D receiver.
+2. A 0.89Mhz output is provided which can be used to kick a 4.433Mhz PAL crystal at 1/5th its frequency. In this case the 14M clock is 14.188Mhz and the line period is 64.28µs which would give 280ns chrominance resolution error in a PAL-D receiver.
 
 The SECAM (French) display will probably use a 14.25Mhz master clock though it may prove rather cheaper to use 14.101Mhz.
 
