@@ -10,6 +10,7 @@ My restatements of hardware specifications; collated and compressed from various
 * [[Apple IIe Memory Paging]]
 * [[Composite Video]]
 * [[The Mockingboard]]
+* [[The Enterprise]]
 
 # Implementations
 
