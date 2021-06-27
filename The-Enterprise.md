@@ -67,7 +67,7 @@ At reset all four paging registers are cleared to 0, making the first 16kb of th
 
 ### Audio Generation
 
-IstvánV provides detailed Hungarian notes [http://ep128.hu/Ep_Konyv/Exos.htm#242a](here). The following is a result of machine translating those via a couple of different online translators and synthesising the results.
+IstvánV provides detailed Hungarian notes [here](http://ep128.hu/Ep_Konyv/Exos.htm#242a). The following is a result of machine translating those via a couple of different online translators and synthesising the results.
 
 #### Polynomial Counters
 
