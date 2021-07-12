@@ -1,6 +1,6 @@
 Ep128emu's TAP is a 1-to-8 bit sampling of an audio tape that usually has the file extension `.tap`.
 
-There are two versions of the file format; the second also provides a sequence of bookmarks into the sampled data.
+There are two versions of the file format; the second adds a sequence of bookmarks into the sampled data.
 
 # Version 1
 The first version of the file format has no header; it is simply a capture of the tape's audio level at 1-bit precision and a sampling rate of 24,000 Hz.
