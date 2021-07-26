@@ -14,6 +14,8 @@ Fixed slot per-line cycle access breakdown:
 
 Bitmap data fetch start time is programmable but may not begin earlier than slot 24. It may displace some sprite fetches, and in high-resolution mode will also utilise some of the slots otherwise reserved for the CPU.
 
+"$05 here is the stop position after horizontal blanking on OCS that results in the MOVE, executed 8 pixels later, modifying the background color visibly on the start of that line."
+
 ## DMA Priority
 
 1. Bitplane fetching
