@@ -13,3 +13,12 @@ Fixed slot per-line cycle access breakdown:
 * 11–: sprite DMA, two slots per sprite, running for at most 16 slots.
 
 Bitmap data fetch start time is programmable but may not begin earlier than slot 24. It may displace some sprite fetches, and in high-resolution mode will also utilise some of the slots otherwise reserved for the CPU.
+
+## DMA Priority
+
+1. Bitplane fetching
+2. Copper
+3. Blitter
+4. CPU
+
+The Blitter will yield every fourth slot if BLTPRI in DMACON is clear.
