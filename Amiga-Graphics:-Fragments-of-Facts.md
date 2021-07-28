@@ -18,7 +18,7 @@ Bitmap data fetch start time is programmable but may not begin earlier than slot
 
 ## DMA Priority
 
-1. Bitplane fetching (or disk/sprite/refresh, per line region)
+1. Bitplane fetching (or disk/sprite/refresh, per region within a line)
 2. Copper
 3. Blitter
 4. CPU
@@ -28,6 +28,8 @@ The Blitter will yield every fourth slot if BLTPRI in DMACON is clear.
 The Copper will use odd-numbered slots only; those are the same slots otherwise available to the CPU during bitplane fetching in low-res when using four or fewer bitplanes.
 
 ## Bitplane Fetches
+
+Requesting seven bitplanes results in fetching as though you'd requested four, followed by output as if you'd requested six. So bit planes 5 and 6 will endlessly repeat whatever value is in their data register.
 
 ### Low-resolution
 
