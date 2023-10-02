@@ -38,3 +38,5 @@ If instruction length in bytes turns out to be less helpful than originally expe
 * use override if specified;
 * otherwise check for an indirect source and, if one is present, see whether it has a base that implies a default segment;
 * otherwise use DS.
+
+Separately, the currently-allocated 8 bits would not be enough to hold the operation if both floating point and MMX instructions were added, never mind the SSEs.
