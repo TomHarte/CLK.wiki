@@ -17,6 +17,16 @@ So, logically:
 
 The three channels from each AY are mixed together with equal volume.
 
+### Effective commands
+
+| bits 0–2 | Command |
+|-|-|
+|0–3|reset|
+|4|none|
+|5|read from AY|
+|6|write to AY|
+|7|set register address|
+
 ## 6522s
 
 The 6522s are exposed to the processor's bus:
